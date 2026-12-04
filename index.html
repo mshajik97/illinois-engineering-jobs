@@ -506,6 +506,56 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
   .view.is-entering,.ms-panel.is-opening,.ms-panel.is-closing,.nav-menu.is-opening,.nav-menu.is-closing{animation:none!important}
   button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-view:active,.qchip:active,.tchip:active,.nav-item:active,.bookmark:active,.back-btn:active,.jump-pill button:active,.home-tile:active{transform:none!important}
 }
+
+/* ---------- Filters side panel (Jobs view) ----------
+   The filters no longer sit on the Jobs page. A floating Filters pill
+   stays in the bottom-left corner at any scroll depth, and every filter
+   plus the sort lives in a panel that slides in from the right over a
+   dimmed scrim. Opening is a touch quicker (.45s); closing is a slower,
+   smooth .8s slide so the eye can follow the panel back toward the
+   button it came from. */
+.filters-fab{position:fixed;left:.85rem;bottom:calc(.85rem + env(safe-area-inset-bottom,0px));z-index:65;display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border:1px solid var(--accent-deep);border-radius:999px;padding:.6rem 1.05rem;font-weight:700;font-size:.95rem;box-shadow:0 8px 22px rgba(20,61,33,.32);min-height:2.9rem}
+.filters-fab:hover{background:var(--accent-deep)}
+.filters-fab[hidden]{display:none}
+.filters-fab svg{width:19px;height:19px;flex:none}
+.fab-badge{background:#fff;color:var(--accent-deep);border-radius:999px;font-size:.78rem;font-weight:800;padding:.1rem .5rem;min-width:1.5rem;text-align:center;line-height:1.35}
+.fab-badge[hidden]{display:none}
+.fp-scrim{position:fixed;inset:0;background:rgba(30,34,26,.48);z-index:80;opacity:0;transition:opacity .45s var(--ease-smooth)}
+.fp-scrim.is-open{opacity:1}
+.fp-scrim[hidden]{display:none}
+.filter-panel{position:fixed;top:0;right:0;height:100dvh;width:min(400px,94vw);background:var(--surface);z-index:90;box-shadow:-14px 0 38px rgba(74,60,25,.28);display:flex;flex-direction:column;transform:translateX(103%);transition:transform .45s var(--ease-out)}
+.filter-panel[hidden]{display:none}
+.filter-panel.is-open{transform:translateX(0)}
+.filter-panel.is-closing{transition:transform .8s var(--ease-smooth)}
+.fp-head{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem .8rem;border-bottom:1px solid var(--line-strong);flex:none}
+.fp-head h2{font-size:1.25rem;margin:0;font-weight:800}
+.fp-hint{color:var(--muted);font-size:.86rem;font-weight:600}
+.fp-close{margin-left:auto;flex:none;width:2.6rem;height:2.6rem;border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;display:grid;place-items:center;color:var(--ink);padding:0}
+.fp-close:hover{background:var(--surface2);border-color:var(--accent)}
+.fp-close svg{width:19px;height:19px}
+.fp-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1rem}
+.fp-sec-label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.sort-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sort-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .55rem .5rem .85rem;background:var(--surface)}
+.sort-row+.sort-row{border-top:1px solid var(--line)}
+.sort-row.is-active{background:var(--accent-soft)}
+.sort-name{flex:1;font-weight:600;font-size:.97rem}
+.sort-arrows{display:flex;gap:.35rem;flex:none}
+.sort-arrow{width:2.6rem;height:2.6rem;min-height:2.6rem;border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;display:grid;place-items:center;color:var(--muted);padding:0}
+.sort-arrow svg{width:17px;height:17px}
+.sort-arrow:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.sort-arrow[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fp-foot{flex:none;border-top:1px solid var(--line-strong);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px));background:var(--surface)}
+.fp-apply{width:100%;background:var(--accent);color:#fff;border:0;border-radius:7px;padding:.75rem 1rem;font-weight:700;font-size:1rem;min-height:3.1rem}
+.fp-apply:hover{background:var(--accent-deep)}
+body.panel-open{overflow:hidden}
+/* The filter card lives flat inside the panel: one column, always
+   expanded, dropdowns sized to the panel instead of the page. */
+.filter-panel .filtercard{border:0;box-shadow:none;background:transparent;padding:0;margin-top:1.3rem}
+.filter-panel .filter-body{display:block}
+.filter-panel .filter-grid{grid-template-columns:1fr;margin-top:0}
+.filter-panel .ms-panel{max-height:min(380px,52dvh)}
+.filter-panel #ms-location .ms-panel{min-width:0}
 </style>
 </head>
 <body>
@@ -527,7 +577,7 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
       <button class="nav-item" role="tab" id="tab-home" aria-selected="true" data-view="home"><span class="nav-main">Home<span class="nav-desc">Welcome and where to go first</span></span><span class="nav-current" data-current-badge>Current</span></button>
       <button class="nav-item" role="tab" id="tab-how" aria-selected="false" data-view="how"><span class="nav-main">How It Works<span class="nav-desc">What this board is and how to use it</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-jobs" aria-selected="false" data-view="jobs"><span class="nav-main">Jobs<span class="nav-desc">Search and filter all open roles</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
-      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The 197 firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
+      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The 201 firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-about" aria-selected="false" data-view="about"><span class="nav-main">About<span class="nav-desc">Mohammed's portfolio, experience, and projects</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
     </nav>
   </div>
@@ -626,7 +676,7 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
         <div class="masthead">
           <div class="mast-top">
             <span class="mast-kicker">A hand-kept job board for Illinois engineers</span>
-            <span class="mast-date" id="mastDate">Data updated Nov 27, 2026</span>
+            <span class="mast-date" id="mastDate">Data updated Dec 3, 2026</span>
           </div>
           <h1>Illinois Engineering Jobs</h1>
           <p class="lede">Every open engineering role at the firms building Illinois roads, bridges, and transit, gathered in one place and kept current by hand, so you can search once instead of checking careers page after careers page.</p>
@@ -664,41 +714,6 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
       </div>
     </section>
 
-    <div class="filtercard" id="filterCard">
-      <div class="filter-head">
-        <h2>Filter jobs</h2>
-        <span class="sub" id="filterHint" style="color:var(--muted);font-size:.88rem"></span>
-        <button class="filter-toggle" id="filterToggle" aria-expanded="false">Show filters</button>
-      </div>
-      <div class="filter-body">
-        <div class="filter-grid">
-          <div class="fgroup"><span class="lbl" id="lbl-location">Location</span><div id="ms-location"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-field">Discipline</span><div id="ms-field"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-exp">Experience</span><div id="ms-exp"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-setting">Setting</span><div id="ms-setting"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-phase">Phase</span><div id="ms-phase"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-license">License</span><div id="ms-license"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-pay">Pay</span><div id="ms-pay"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-size">Company size</span><div id="ms-size"></div></div>
-          <div class="fgroup"><span class="lbl" id="lbl-sort">Sort by</span>
-            <select id="fSort" aria-labelledby="lbl-sort">
-              <option value="fresh">Most recently checked</option>
-              <option value="posted">Newest posted</option>
-              <option value="paydesc">Highest pay (top of range)</option>
-              <option value="firm">Firm A–Z</option>
-              <option value="title">Job title A–Z</option>
-            </select>
-          </div>
-        </div>
-        <div class="toggle-row">
-          <button class="tchip" id="tDirect" aria-pressed="false">Direct apply link only</button>
-          <button class="tchip" id="tPay" aria-pressed="false">Pay listed</button>
-          <button class="tchip" id="tNoPE" aria-pressed="false">No PE or SE requirement</button>
-          <button class="clear-btn" id="clearBtn">Clear all filters</button>
-        </div>
-      </div>
-    </div>
-
     <div class="saved-header" id="savedHeader" hidden>
       <h2 class="saved-header-title">Saved jobs</h2>
       <span class="saved-header-count" id="savedHeaderCount"></span>
@@ -726,6 +741,7 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
         <p>More about me is in the <b>About</b> page in the menu at the top, my full portfolio with experience and projects, or say hello on <a href="https://www.linkedin.com/in/mohammed-shajiuddin-khan-307328133" target="_blank" rel="noopener noreferrer">my LinkedIn</a>.</p>
       </div>
     </aside>
+
   </section>
 
   <!-- COMPANIES VIEW -->
@@ -1021,13 +1037,101 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
       </div>
     </div>
   </section>
+    <button type="button" class="filters-fab" id="filtersFab" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="filterPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+      Filters <span class="fab-badge" id="fabBadge" hidden>0</span>
+    </button>
+    <div class="fp-scrim" id="fpScrim" hidden></div>
+    <aside class="filter-panel" id="filterPanel" role="dialog" aria-modal="true" aria-labelledby="fpTitle" hidden>
+      <div class="fp-head">
+        <h2 id="fpTitle">Filters</h2>
+        <span class="fp-hint" id="filterHint"></span>
+        <button type="button" class="fp-close" id="fpClose" aria-label="Close filters panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="fp-body">
+        <div class="sort-sec">
+          <span class="fp-sec-label" id="lbl-sort">Sort by</span>
+          <div class="sort-list" role="group" aria-labelledby="lbl-sort">
+            <div class="sort-row" data-sort-row="fresh">
+              <span class="sort-name">Date checked</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="freshasc" aria-pressed="false" aria-label="Sort by date checked, oldest first" title="Oldest checked first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="fresh" aria-pressed="false" aria-label="Sort by date checked, newest first" title="Newest checked first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+            <div class="sort-row" data-sort-row="posted">
+              <span class="sort-name">Date posted</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="postedasc" aria-pressed="false" aria-label="Sort by date posted, oldest first" title="Oldest posted first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="posted" aria-pressed="false" aria-label="Sort by date posted, newest first" title="Newest posted first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+            <div class="sort-row" data-sort-row="pay">
+              <span class="sort-name">Pay</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="payasc" aria-pressed="false" aria-label="Sort by pay, lowest first" title="Lowest pay first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="paydesc" aria-pressed="false" aria-label="Sort by pay, highest first" title="Highest pay first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+            <div class="sort-row" data-sort-row="exp">
+              <span class="sort-name">Experience needed</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="expasc" aria-pressed="false" aria-label="Sort by experience needed, least first" title="Least experience first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="expdesc" aria-pressed="false" aria-label="Sort by experience needed, most first" title="Most experience first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+            <div class="sort-row" data-sort-row="firm">
+              <span class="sort-name">Firm name</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="firm" aria-pressed="false" aria-label="Sort by firm name, A to Z" title="Firm name A to Z"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="firmdesc" aria-pressed="false" aria-label="Sort by firm name, Z to A" title="Firm name Z to A"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+            <div class="sort-row" data-sort-row="title">
+              <span class="sort-name">Job title</span>
+              <span class="sort-arrows">
+                <button type="button" class="sort-arrow" data-sort-value="title" aria-pressed="false" aria-label="Sort by job title, A to Z" title="Job title A to Z"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+                <button type="button" class="sort-arrow" data-sort-value="titledesc" aria-pressed="false" aria-label="Sort by job title, Z to A" title="Job title Z to A"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filtercard" id="filterCard">
+          <div class="filter-body">
+            <span class="fp-sec-label">Filter jobs</span>
+            <div class="filter-grid">
+              <div class="fgroup"><span class="lbl" id="lbl-location">Location</span><div id="ms-location"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-field">Discipline</span><div id="ms-field"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-exp">Experience</span><div id="ms-exp"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-setting">Setting</span><div id="ms-setting"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-phase">Phase</span><div id="ms-phase"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-license">License</span><div id="ms-license"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-pay">Pay</span><div id="ms-pay"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-size">Company size</span><div id="ms-size"></div></div>
+            </div>
+            <div class="toggle-row">
+              <button class="tchip" id="tDirect" aria-pressed="false">Direct apply link only</button>
+              <button class="tchip" id="tPay" aria-pressed="false">Pay listed</button>
+              <button class="tchip" id="tNoPE" aria-pressed="false">No PE or SE requirement</button>
+              <button class="clear-btn" id="clearBtn">Clear all filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fp-foot">
+        <button type="button" class="fp-apply" id="fpApply">Apply filters</button>
+      </div>
+    </aside>
 </main>
 
 <footer>
   <div class="footer-in">
     <span><b>Illinois Engineering Jobs</b></span>
     <span>Made by Mohammed Shajiuddin Khan in Chicago</span>
-    <span><b id="footerDate">Data updated Nov 27, 2026</b></span>
+    <span><b id="footerDate">Data updated Dec 3, 2026</b></span>
     <span>Sources: IDOT PTBs 216–221 · Illinois Tollway PSBs 24-3 to 26-2 · Official firm careers boards</span>
     <span>View only · Applying happens on each firm's own site</span>
     <span class="footer-copy">© 2026 Mohammed Shajiuddin Khan. <a href="https://wa.me/13094103603?text=Hi%20Mohammed%2C%20a%20link%20on%20your%20jobs%20board%20seems%20broken." target="_blank" rel="noopener noreferrer">Link broken? Tell me on WhatsApp</a></span>
@@ -1093,7 +1197,7 @@ function deriveSizeBand(size){
   for(var i=0;i<nums.length;i++){ var n = parseInt(nums[i].replace(/,/g,""),10); if(n>=1900 && n<=2100) continue; return sizeBandForN(n); }
   return "Unknown";
 }
-var DATA = {jobs:[], companies:[], updated:"Nov 27, 2026"};
+var DATA = {jobs:[], companies:[], updated:"Dec 3, 2026"};
 
 /* Multi-select filter state: each key holds a Set of selected values.
    A job passes a group when the group is empty or the job's value is in the set (ANY),
@@ -1445,20 +1549,11 @@ function applyMS(ms){
   syncMS(ms);
   updatePending(ms);
   if(changed) renderJobs(true);
-  /* Apply means "show me those jobs": minimise the whole filter area
-     (on phones the filter card collapses back to its Show filters
-     button) and land at the top of the filtered results. This runs
-     after renderJobs, whose scroll preservation is for in-place
-     controls and must not win here. */
-  var card = $("filterCard");
-  var dropH = 0;
-  if(card && window.innerWidth<=860 && card.classList.contains("open")){
-    var fb = card.querySelector(".filter-body");
-    if(fb) dropH = fb.offsetHeight;
-    animateFilterBody(false);
-  }
-  var rm = $("resultsMeta");
-  if(rm) smoothScrollToEl(rm, dropH);
+  /* Apply means "show me those jobs": the filters live in the side
+     panel now, so applying a group closes the panel with the same
+     slow slide as the panel's own Apply button, and renderJobs has
+     already preserved the reader's place in the list behind it. */
+  if(panelIsOpen()) closeFilterPanel();
   if(changed) recordHistory();
 }
 /* ---------- tree helpers (Location) ----------
@@ -1617,7 +1712,119 @@ function closeAllMS(){ Object.keys(MS).forEach(function(k){ closeMS(MS[k]); }); 
 document.addEventListener("click", function(){ closeAllMS(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeAllMS(); });
 
+/* ---------- filters side panel ----------
+   All filters and the sort live in a panel that slides in from the
+   right, opened from the floating Filters button, so they are
+   reachable at any scroll depth and the jobs list keeps the whole
+   page. Opening takes .45s; closing takes a slower .8s so the eye
+   can follow the panel away. Sort arrows apply the moment they are
+   tapped (sorting only reorders the list, it is not a draft), pause
+   briefly so the picked arrow registers, then close the panel. The
+   other filters keep their existing draft behaviour: the panel's
+   Apply filters button commits every pending draft at once and
+   closes the panel, while the close button and the scrim close it
+   without applying anything. */
+var fpCloseTimer = null, fpSortTimer = null;
+function panelIsOpen(){ var p = $("filterPanel"); return !!(p && !p.hidden); }
+function syncSortUI(){
+  document.querySelectorAll(".sort-arrow").forEach(function(btn){
+    var on = btn.getAttribute("data-sort-value") === state.sort;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var row = btn.closest(".sort-row");
+    if(row) row.classList.toggle("is-active", !!row.querySelector('.sort-arrow[aria-pressed="true"]'));
+  });
+}
+function updateFabBadge(){
+  var b = $("fabBadge"); if(!b) return;
+  var n = selCount() + (state.direct?1:0) + (state.pay?1:0) + (state.nope?1:0) + (state.quick==="chicagoland" ? 1 : 0);
+  b.hidden = n===0;
+  b.textContent = n;
+}
+function openFilterPanel(){
+  var p = $("filterPanel"), s = $("fpScrim"), fab = $("filtersFab");
+  if(!p) return;
+  if(fpCloseTimer){ clearTimeout(fpCloseTimer); fpCloseTimer = null; }
+  closeAllMS();
+  syncSortUI();
+  p.classList.remove("is-closing");
+  p.hidden = false;
+  if(s) s.hidden = false;
+  document.body.classList.add("panel-open");
+  if(fab) fab.setAttribute("aria-expanded","true");
+  void p.offsetWidth;
+  p.classList.add("is-open");
+  if(s) s.classList.add("is-open");
+}
+function closeFilterPanel(){
+  var p = $("filterPanel"), s = $("fpScrim"), fab = $("filtersFab");
+  if(!p || p.hidden) return;
+  closeAllMS();
+  if(fab) fab.setAttribute("aria-expanded","false");
+  document.body.classList.remove("panel-open");
+  if(prefersReducedMotion()){
+    p.hidden = true;
+    if(s) s.hidden = true;
+    p.classList.remove("is-open","is-closing");
+    if(s) s.classList.remove("is-open");
+    return;
+  }
+  if(p.classList.contains("is-closing")) return;
+  p.classList.remove("is-open");
+  p.classList.add("is-closing");
+  if(s) s.classList.remove("is-open");
+  if(fpCloseTimer) clearTimeout(fpCloseTimer);
+  fpCloseTimer = setTimeout(function(){
+    p.hidden = true;
+    if(s) s.hidden = true;
+    p.classList.remove("is-closing");
+    fpCloseTimer = null;
+  }, 820);
+}
+function onSortArrow(btn){
+  var v = btn.getAttribute("data-sort-value");
+  if(!v) return;
+  updateCurrentHistScroll();
+  var changed = state.sort !== v;
+  state.sort = v;
+  syncSortUI();
+  if(changed){ renderJobs(true); recordHistory(); }
+  /* A short pause so the tapped arrow visibly registers as the active
+     sort, then the panel slides away slowly. */
+  if(fpSortTimer) clearTimeout(fpSortTimer);
+  fpSortTimer = setTimeout(function(){ fpSortTimer = null; closeFilterPanel(); }, 400);
+}
+function applyPanelFilters(){
+  updateCurrentHistScroll();
+  var changed = false;
+  Object.keys(MS).forEach(function(k){
+    var ms = MS[k]; if(!ms) return;
+    if(ms.draft && setsDiffer(ms.draft, state.sel[k])){
+      state.sel[k] = new Set(ms.draft);
+      changed = true;
+    }
+    ms.draft = null;
+    syncMS(ms);
+    updatePending(ms);
+  });
+  if(changed){
+    /* Same rule as the per-group Apply: the Chicagoland quick pick is
+       an area flag of its own, so applying the panel must not drop it. */
+    if(state.quick!=="chicagoland") state.quick = "";
+    renderJobs(true);
+  }
+  closeFilterPanel();
+  if(changed) recordHistory();
+}
+
 /* ---------- filtering ---------- */
+/* Years of experience a job asks for, for the Experience sort. Jobs
+   with no stated minimum count as asking for none, so they sit with
+   the entry roles when sorting least experience first. */
+var EXP_LEVEL_MIN = {"Intern / Graduate":0, "0-2 years":0, "3-5 years":3, "5-9 years":5, "10+ years":10, "Not stated":0};
+function expSortVal(j){
+  if(j.minYears!=null) return j.minYears;
+  return EXP_LEVEL_MIN[j.level]!=null ? EXP_LEVEL_MIN[j.level] : 0;
+}
 function filteredJobs(){
   var q = state.q.trim().toLowerCase();
   var sel = state.sel;
@@ -1650,9 +1857,31 @@ function filteredJobs(){
   });
   out.sort(function(a,b){
     if(state.sort==="firm") return a.firm.localeCompare(b.firm) || a.title.localeCompare(b.title);
+    if(state.sort==="firmdesc") return b.firm.localeCompare(a.firm) || a.title.localeCompare(b.title);
     if(state.sort==="title") return a.title.localeCompare(b.title);
+    if(state.sort==="titledesc") return b.title.localeCompare(a.title);
     if(state.sort==="paydesc"){ var pa=a.payMaxAnnual==null?-1:a.payMaxAnnual, pb=b.payMaxAnnual==null?-1:b.payMaxAnnual; if(pa!==pb) return pb-pa; return b.freshTs.localeCompare(a.freshTs); }
+    if(state.sort==="payasc"){
+      var qa=a.payMaxAnnual, qb=b.payMaxAnnual;
+      if(qa==null && qb==null) return b.freshTs.localeCompare(a.freshTs);
+      if(qa==null) return 1; if(qb==null) return -1;
+      if(qa!==qb) return qa-qb;
+      return b.freshTs.localeCompare(a.freshTs);
+    }
     if(state.sort==="posted"){ var da=a.posted||"", db=b.posted||""; if(da!==db) return db.localeCompare(da); return b.freshTs.localeCompare(a.freshTs); }
+    if(state.sort==="postedasc"){
+      var ea=a.posted||"", eb=b.posted||"";
+      if(!ea && !eb) return b.freshTs.localeCompare(a.freshTs);
+      if(!ea) return 1; if(!eb) return -1;
+      if(ea!==eb) return ea.localeCompare(eb);
+      return b.freshTs.localeCompare(a.freshTs);
+    }
+    if(state.sort==="freshasc") return a.freshTs.localeCompare(b.freshTs) || a.firm.localeCompare(b.firm);
+    if(state.sort==="expasc" || state.sort==="expdesc"){
+      var xa=expSortVal(a), xb=expSortVal(b);
+      if(xa!==xb) return state.sort==="expasc" ? xa-xb : xb-xa;
+      return b.freshTs.localeCompare(a.freshTs);
+    }
     return b.freshTs.localeCompare(a.freshTs) || a.firm.localeCompare(b.firm);
   });
   return out;
@@ -1778,6 +2007,7 @@ function renderActiveChips(){
   var n = chips.length;
   $("filterHint").textContent = n ? (n + (n===1?" filter":" filters") + " active") : "";
   syncToggles();
+  updateFabBadge();
 }
 function syncToggles(){
   $("tDirect").setAttribute("aria-pressed", state.direct);
@@ -2145,7 +2375,8 @@ function openJob(id){
 
 /* ---------- views ---------- */
 /* Per-view scroll memory and anchored landing. Entering Jobs lands at the
-   filters area and entering Saved lands at the saved list itself, both
+   results heading (the filters live in the side panel now) and entering
+   Saved lands at the saved list itself, both
    just under the sticky top bar, never at the page top above the masthead.
    Returning to a view restores the position remembered for it when it is
    past that anchor. */
@@ -2159,14 +2390,14 @@ function scrollToEl(el){ if(!el){ jumpTo(0); return; } var y = el.getBoundingCli
 function scrollToViewAnchor(name){
   if(name==="jobs"){
     if(state.savedOnly){ var sh = $("savedHeader"); scrollToEl((sh && !sh.hidden) ? sh : ($("resultsMeta") || $("jobsArea"))); }
-    else { scrollToEl($("filterCard") || $("resultsMeta")); }
+    else { scrollToEl($("resultsMeta") || $("jobsArea")); }
   } else { jumpTo(0); }
 }
 function restoreOrAnchor(name){
   if(name!=="jobs"){ jumpTo(0); return; }
   var remembered = viewScroll[scrollViewKey(name)];
   var sh2 = $("savedHeader");
-  var anchorEl = state.savedOnly ? ((sh2 && !sh2.hidden) ? sh2 : $("resultsMeta")) : $("filterCard");
+  var anchorEl = state.savedOnly ? ((sh2 && !sh2.hidden) ? sh2 : $("resultsMeta")) : $("resultsMeta");
   if(remembered && anchorEl){
     var ay = anchorEl.getBoundingClientRect().top + window.scrollY - topbarOffset();
     if(remembered >= ay - 4){ jumpTo(remembered); return; }
@@ -2210,42 +2441,6 @@ function animatePanelOpen(ms){
   if(ms._openTimer) clearTimeout(ms._openTimer);
   ms._openTimer = setTimeout(function(){ p.classList.remove("is-opening"); ms._openTimer = null; }, 400);
 }
-/* Mobile filter card collapse/expand with a real height animation.
-   On desktop the body is always visible, so this is an instant toggle
-   there; the toggle button text and aria state always follow. */
-function animateFilterBody(open){
-  var card = $("filterCard"), tg = $("filterToggle"); if(!card) return;
-  var body = card.querySelector(".filter-body"); if(!body) return;
-  function finish(){ body.style.height = ""; body.style.opacity = ""; body.style.transition = ""; body.style.overflow = ""; }
-  if(card._filterTimer){ clearTimeout(card._filterTimer); card._filterTimer = null; }
-  if(tg){ tg.setAttribute("aria-expanded", open ? "true" : "false"); tg.textContent = open ? "Hide filters" : "Show filters"; }
-  if(window.innerWidth>860 || prefersReducedMotion()){
-    card._filterClosing = false;
-    card.classList.toggle("open", open);
-    finish();
-    return;
-  }
-  if(open){
-    card._filterClosing = false;
-    var startH = card.classList.contains("open") ? body.offsetHeight : 0;
-    card.classList.add("open");
-    var targetH = body.scrollHeight;
-    body.style.overflow = "hidden"; body.style.height = startH + "px"; body.style.opacity = startH ? "1" : "0";
-    void body.offsetHeight;
-    body.style.transition = "height 360ms cubic-bezier(.22,1,.36,1), opacity 360ms cubic-bezier(.25,.8,.3,1)";
-    body.style.height = targetH + "px"; body.style.opacity = "1";
-    card._filterTimer = setTimeout(function(){ finish(); card._filterTimer = null; }, 400);
-  } else {
-    if(!card.classList.contains("open") && !card._filterClosing) return;
-    card._filterClosing = true;
-    var curH = body.offsetHeight;
-    body.style.overflow = "hidden"; body.style.height = curH + "px"; body.style.opacity = "1";
-    void body.offsetHeight;
-    body.style.transition = "height 280ms cubic-bezier(.22,1,.36,1), opacity 240ms cubic-bezier(.25,.8,.3,1)";
-    body.style.height = "0px"; body.style.opacity = "0";
-    card._filterTimer = setTimeout(function(){ card.classList.remove("open"); card._filterClosing = false; finish(); card._filterTimer = null; }, 320);
-  }
-}
 function openMenu(){
   var m = $("navMenu"), b = $("menuBtn"); if(!m) return;
   if(m._closeTimer){ clearTimeout(m._closeTimer); m._closeTimer = null; }
@@ -2288,6 +2483,11 @@ function switchView(name, opts){
     }
   });
   closeMenu();
+  /* The floating Filters button belongs to the Jobs view only, and
+     leaving Jobs closes the panel too, so neither floats over another
+     view. */
+  var fabEl = $("filtersFab"); if(fabEl) fabEl.hidden = name!=="jobs";
+  if(name!=="jobs") closeFilterPanel();
   if(name==="companies"){ renderCompanies(); if(companyOpen && selectedFirm){ showCompanyDetailUI(); } else { showCompanyListUI(); } }
   currentViewName = name;
   currentViewKey = scrollViewKey(name);
@@ -2360,13 +2560,14 @@ function initHistory(){
 }
 function applySnapshot(snap){
   closeAllMS();
+  closeFilterPanel();
   Object.keys(MS).forEach(function(k){ if(MS[k]){ MS[k].draft = null; updatePending(MS[k]); } });
   state.q = snap.q || ""; state.sort = snap.sort || "fresh";
   state.direct = !!snap.direct; state.pay = !!snap.pay; state.nope = !!snap.nope;
   state.quick = snap.quick || ""; state.savedOnly = !!snap.savedOnly; state.shown = snap.shown || PAGE;
   Object.keys(state.sel).forEach(function(k){ state.sel[k] = new Set(snap.sel && snap.sel[k] ? snap.sel[k] : []); });
   var si = $("searchInput"); if(si) si.value = state.q;
-  var fs = $("fSort"); if(fs) fs.value = state.sort;
+  syncSortUI();
   var sb = $("savedBtn"); if(sb) sb.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
   syncAllMS();
   selectedFirm = snap.firm || null;
@@ -2423,7 +2624,7 @@ document.addEventListener("touchstart", function(e){
   var t = e.touches[0];
   if(t.clientX > 28) return;
   if(currentViewName !== "jobs" && currentViewName !== "job" && currentViewName !== "companies") return;
-  if(e.target && e.target.closest && e.target.closest(".ms-panel, .nav-menu, .ms")) return;
+  if(e.target && e.target.closest && e.target.closest(".ms-panel, .nav-menu, .ms, .filter-panel, .filters-fab")) return;
   edgeSwipe = {x:t.clientX, y:t.clientY, done:false};
 }, {passive:true});
 document.addEventListener("touchmove", function(e){
@@ -2588,12 +2789,20 @@ function bind(){
   if(brandHome) brandHome.addEventListener("click", function(){ switchView("home"); });
   $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); updateCurrentHistScroll(); state.q = $("searchInput").value; if(state.quick!=="chicagoland") state.quick=""; switchView("jobs", {scroll:"anchor"}); renderJobs(true); scrollToViewAnchor("jobs"); recordHistory(); });
   var deb; $("searchInput").addEventListener("input", function(){ clearTimeout(deb); deb = setTimeout(function(){ state.q = $("searchInput").value; if(!$("view-jobs").hidden) renderJobs(true); }, 220); });
-  $("fSort").addEventListener("change", function(){ updateCurrentHistScroll(); state.sort = this.value; renderJobs(true); recordHistory(); });
+  document.querySelectorAll(".sort-arrow").forEach(function(btn){ btn.addEventListener("click", function(){ onSortArrow(btn); }); });
+  var filtersFab = $("filtersFab"), fpClose = $("fpClose"), fpScrim = $("fpScrim"), fpApply = $("fpApply"), filterPanel = $("filterPanel");
+  if(filtersFab) filtersFab.addEventListener("click", function(e){ e.stopPropagation(); if(panelIsOpen() && !filterPanel.classList.contains("is-closing")) closeFilterPanel(); else openFilterPanel(); });
+  if(fpClose) fpClose.addEventListener("click", function(){ closeFilterPanel(); });
+  if(fpScrim) fpScrim.addEventListener("click", function(){ closeFilterPanel(); });
+  if(fpApply) fpApply.addEventListener("click", function(){ applyPanelFilters(); });
+  if(filterPanel) filterPanel.addEventListener("click", function(e){ e.stopPropagation(); if(!e.target.closest(".ms")) closeAllMS(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeFilterPanel(); });
+  syncSortUI();
   document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ var v = b.getAttribute("data-goto"); if(v==="companies"){ selectedFirm = null; companyOpen = false; } switchView(v); }); });
   document.querySelectorAll(".js-back-btn").forEach(function(b){ b.addEventListener("click", function(){ goBack(); }); });
   var jumpTopBtn = $("jumpTopBtn"), jumpBottomBtn = $("jumpBottomBtn");
   if(jumpTopBtn) jumpTopBtn.addEventListener("click", function(){
-    var el = state.savedOnly ? (($("savedHeader") && !$("savedHeader").hidden) ? $("savedHeader") : $("resultsMeta")) : ($("filterCard") || $("resultsMeta"));
+    var el = state.savedOnly ? (($("savedHeader") && !$("savedHeader").hidden) ? $("savedHeader") : $("resultsMeta")) : $("resultsMeta");
     if(el){ var y = el.getBoundingClientRect().top + window.scrollY - topbarOffset(); if(y<0) y=0; smoothJumpTo(y); }
   });
   if(jumpBottomBtn) jumpBottomBtn.addEventListener("click", function(){
@@ -2606,11 +2815,6 @@ function bind(){
   $("clearBtn").addEventListener("click", function(){ updateCurrentHistScroll(); clearFilters(true); recordHistory(); });
   document.querySelectorAll(".qchip").forEach(function(c){ c.addEventListener("click", function(){ applyQuick(c.getAttribute("data-quick")); }); });
   $("loadMoreBtn").addEventListener("click", function(){ state.shown += PAGE; renderJobs(false); if(histReady && histStack[histIndex]){ histStack[histIndex].shown = state.shown; } });
-  $("filterToggle").addEventListener("click", function(){
-    var card = $("filterCard");
-    animateFilterBody(!card.classList.contains("open") || !!card._filterClosing);
-  });
-  if(window.innerWidth>860){ $("filterCard").classList.add("open"); }
   $("savedBtn").addEventListener("click", function(){
     updateCurrentHistScroll();
     var turningOn = !state.savedOnly;
