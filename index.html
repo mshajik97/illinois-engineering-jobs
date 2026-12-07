@@ -577,7 +577,7 @@ body.panel-open{overflow:hidden}
       <button class="nav-item" role="tab" id="tab-home" aria-selected="true" data-view="home"><span class="nav-main">Home<span class="nav-desc">Welcome and where to go first</span></span><span class="nav-current" data-current-badge>Current</span></button>
       <button class="nav-item" role="tab" id="tab-how" aria-selected="false" data-view="how"><span class="nav-main">How It Works<span class="nav-desc">What this board is and how to use it</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-jobs" aria-selected="false" data-view="jobs"><span class="nav-main">Jobs<span class="nav-desc">Search and filter all open roles</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
-      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The 201 firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
+      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The 202 firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-about" aria-selected="false" data-view="about"><span class="nav-main">About<span class="nav-desc">Mohammed's portfolio, experience, and projects</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
     </nav>
   </div>
@@ -676,7 +676,7 @@ body.panel-open{overflow:hidden}
         <div class="masthead">
           <div class="mast-top">
             <span class="mast-kicker">A hand-kept job board for Illinois engineers</span>
-            <span class="mast-date" id="mastDate">Data updated Dec 3, 2026</span>
+            <span class="mast-date" id="mastDate">Data updated Dec 6, 2026</span>
           </div>
           <h1>Illinois Engineering Jobs</h1>
           <p class="lede">Every open engineering role at the firms building Illinois roads, bridges, and transit, gathered in one place and kept current by hand, so you can search once instead of checking careers page after careers page.</p>
@@ -1131,7 +1131,7 @@ body.panel-open{overflow:hidden}
   <div class="footer-in">
     <span><b>Illinois Engineering Jobs</b></span>
     <span>Made by Mohammed Shajiuddin Khan in Chicago</span>
-    <span><b id="footerDate">Data updated Dec 3, 2026</b></span>
+    <span><b id="footerDate">Data updated Dec 6, 2026</b></span>
     <span>Sources: IDOT PTBs 216–221 · Illinois Tollway PSBs 24-3 to 26-2 · Official firm careers boards</span>
     <span>View only · Applying happens on each firm's own site</span>
     <span class="footer-copy">© 2026 Mohammed Shajiuddin Khan. <a href="https://wa.me/13094103603?text=Hi%20Mohammed%2C%20a%20link%20on%20your%20jobs%20board%20seems%20broken." target="_blank" rel="noopener noreferrer">Link broken? Tell me on WhatsApp</a></span>
@@ -1197,7 +1197,7 @@ function deriveSizeBand(size){
   for(var i=0;i<nums.length;i++){ var n = parseInt(nums[i].replace(/,/g,""),10); if(n>=1900 && n<=2100) continue; return sizeBandForN(n); }
   return "Unknown";
 }
-var DATA = {jobs:[], companies:[], updated:"Dec 3, 2026"};
+var DATA = {jobs:[], companies:[], updated:"Dec 6, 2026"};
 
 /* Multi-select filter state: each key holds a Set of selected values.
    A job passes a group when the group is empty or the job's value is in the set (ANY),
