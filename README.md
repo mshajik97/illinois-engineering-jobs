@@ -10,7 +10,7 @@ Tagline: A hand-kept job board for Illinois
 ## What this is
 
 - Current open roles at companies with real projects and work across Illinois engineering, public and private. Civil, mechanical, electrical, industrial, architecture, manufacturing, and more.
-- 1,621 open jobs and 556 companies at the expanded board launch on Dec 19, 2026, data updated Dec 18, 2026.
+- 1,638 open jobs and 558 companies, data updated Dec 19, 2026.
 - Each listing shows firm, job title, location, engineering branch, industry, work type, work setting, experience needed, license where the posting states it, pay when posted, date posted, and a direct apply link.
 - Every job on the board has an official firm link, or a labelled Indeed or LinkedIn fallback. Jobs with no link are not shown.
 - The board is view only. Please share the link, not copies, so people always see the current version.
@@ -31,6 +31,13 @@ Tagline: A hand-kept job board for Illinois
 - About: Mohammed's portfolio, timeline, selected projects, credentials, and resume downloads.
 
 ## Change log
+
+### Bulletin update, Dec 19, 2026, live
+
+- Illinois Tollway PSB 26-3 selection results (Dec 4, 2026) and PSB 26-4 selection results (Dec 15, 2026, Items 1 to 14) added. Prime and proposed subconsultant firms tracked, Projects Won updated, 10 new firms added to rotation.
+- 17 roles added or restored with exact links at Innleadair, AtkinsRealis USA, and EXP. Board now 1,638 jobs, 558 companies, all linked, data updated Dec 19, 2026.
+- IDOT PTB 222 selections pending Jan 13, 2027. Tollway PSB 26-5 look-ahead late Dec 2026 publication, selections Mar 2027.
+
 
 All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-pages, then main). Pending means built locally and not pushed until Mohammed approves it.
 
@@ -218,3 +225,4 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - Experience, pay, and company size sliders moved inside dropdown rows matching industry and work type, collapsed showing Any or the selected range, tap to open the slider. Panel reads cleaner. Fluid counts, saved searches, badge, and Clear all unchanged.
 - Visitor count reset to zero on Dec 19, 2026 with a fresh counter key, each browser counted once ever from the reset, footer shows total only, no daily entry.
 - Board opens on Home normally. Counts unchanged, 1,621 jobs and 556 companies, data updated Dec 18, 2026.
+- Commits: gh-pages index 9794e871199bcd8b1350f5fbc0c403fd9cfd3134, README d7abd10163d3e2d01547e9477b8bb729fe6da47c; main index 33d82628853f671f9cb5f611fb1a1b0da9f03324, README 20256c31f4efd77a99a7d271b14fad19d7291dd1.
