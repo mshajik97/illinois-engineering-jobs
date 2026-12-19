@@ -545,7 +545,7 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
 body.panel-open{overflow:hidden}
 /* The filter card lives flat inside the panel: one column, always
    expanded, dropdowns sized to the panel instead of the page. */
-.filter-panel .filtercard{border:0;box-shadow:none;background:transparent;padding:0;margin-top:1.3rem}
+.filter-panel .filtercard{border:0;box-shadow:none;background:transparent;padding:0;margin-top:0;margin-bottom:1.35rem}
 .filter-panel .filter-body{display:block}
 .filter-panel .filter-grid{grid-template-columns:1fr;margin-top:0}
 .filter-panel .ms-panel{max-height:min(380px,52dvh)}
@@ -604,6 +604,17 @@ input[type="range"].range-input:focus-visible::-moz-range-thumb{box-shadow:0 0 0
 input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;background:var(--accent-soft)}
 .range-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:600;margin-top:-.3rem;padding:0 2px}
 .range-count{font-size:.86rem;color:var(--muted);font-weight:600;margin:.25rem 0 0}
+/* Range sliders live inside dropdowns matching Industry and Work
+   type: a summary button collapsed by default, the slider in an
+   in-flow panel under it so nothing overlays or overflows. */
+.range-dd-btn .ms-txt{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
+.range-dd-btn .ms-caret{transition:transform var(--dur-ui) var(--ease-smooth)}
+.range-dd-btn[aria-expanded="true"] .ms-caret{transform:rotate(180deg)}
+.range-dd-btn.has-pending{border-color:#b98a2f;box-shadow:inset 0 0 0 1px #b98a2f}
+.filter-panel .range-dd-panel{position:static;min-width:0;max-height:none;margin-top:6px;padding:.75rem .8rem .85rem}
+.range-foot{display:flex;align-items:flex-start;gap:.5rem;margin-top:.25rem}
+.range-foot .range-count{flex:1;margin:0}
+.range-foot .info-btn{margin-top:.05rem}
 /* Sticky search: stays under the top bar while scrolling Jobs, above
    the cards and clear of the floating Filters pill at the bottom. */
 .sticky-search{position:sticky;top:calc(var(--topbar-h,57px) + 4px);z-index:40;background:var(--bg);padding:.32rem 0 .38rem;margin-bottom:.1rem}
@@ -847,7 +858,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
       <h3>How to use this board</h3>
       <p class="sec-lede">Four steps take you from landing here to an application through a job's own posting.</p>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><h4>Search or filter</h4><p>In Jobs, use the search box for a title, firm, city, or keyword, or open Filters and pick. Every filter accepts several picks at once, so you can choose a few branches, industries, work types, places, or company sizes together, and set experience and pay with range sliders. Counts update as you pick.</p></div></div>
+        <div class="step"><span class="num">1</span><div><h4>Search or filter</h4><p>In Jobs, use the search box for a title, firm, city, or keyword, or open Filters and pick. Every filter accepts several picks at once, so you can choose a few branches, industries, work types, or places together, and tap Experience, Pay, or Company size to open its range slider. Counts update as you pick.</p></div></div>
         <div class="step"><span class="num">2</span><div><h4>Read the labels</h4><p>Each card carries plain labels for experience level, license, and pay. The glossary right below shows each label exactly as it appears on a card, so there are no surprises when you start browsing.</p></div></div>
         <div class="step"><span class="num">3</span><div><h4>Apply through the posting</h4><p>Tap <b>Apply</b> and you go straight to that job's exact posting, on the firm's own site or on Indeed or LinkedIn, as the button says. That is where you apply. Nothing is applied for, uploaded, or collected on this page.</p></div></div>
         <div class="step"><span class="num">4</span><div><h4>Save jobs for later</h4><p>Tap the bookmark on any card to add it to your Saved list, then tap <b>Saved</b> at the top to see only those roles. Your list stays on your own device, no account is needed, and clearing your browser data clears it.</p></div></div>
@@ -1086,6 +1097,74 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
         </button>
       </div>
       <div class="fp-body">
+        <div class="filtercard" id="filterCard">
+          <div class="filter-body">
+            <span class="fp-sec-label">Filter jobs<button type="button" class="info-btn" data-info="counts" aria-expanded="false" aria-controls="infoPop" aria-label="About the filter counts">i</button></span>
+            <div class="filter-grid">
+              <div class="fgroup"><span class="lbl" id="lbl-branch">Engineering branch<span class="chip-pending" id="pending-branch" hidden></span></span><div id="chip-branch"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-industry">Industry</span><div id="ms-industry"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-worktype">Work type</span><div id="ms-workType"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-exp">Experience</span>
+                <div class="ms range-dd" id="dd-exp">
+                  <button type="button" class="ms-btn range-dd-btn" id="expDdBtn" aria-haspopup="true" aria-expanded="false" aria-controls="expDdPanel" aria-labelledby="lbl-exp expSummary"><span class="ms-txt" id="expSummary">Any</span><span class="ms-n" id="expDdN" hidden>1</span><span class="ms-pending" id="pending-exp" hidden title="Selection waiting to be applied"></span><span class="ms-caret" aria-hidden="true">▾</span></button>
+                  <div class="ms-panel range-dd-panel" id="expDdPanel" hidden role="group" aria-labelledby="lbl-exp">
+                    <div class="range" id="range-exp">
+                      <div class="range-vals"><span id="expLoVal">0 years</span><span class="range-sep">to</span><span id="expHiVal">20 years</span></div>
+                      <div class="range-wrap">
+                        <div class="range-track"></div><div class="range-fill" id="expFill"></div>
+                        <input type="range" class="range-input" id="expLo" min="0" max="20" step="1" value="0" aria-label="Minimum years of experience a job asks for" />
+                        <input type="range" class="range-input" id="expHi" min="0" max="20" step="1" value="20" aria-label="Maximum years of experience a job asks for" />
+                      </div>
+                      <div class="range-scale"><span>0 years</span><span>20 years</span></div>
+                      <div class="range-foot"><p class="range-count" id="expCount" aria-live="polite"></p><button type="button" class="info-btn" data-info="exp" aria-expanded="false" aria-controls="infoPop" aria-label="About the experience filter">i</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fgroup"><span class="lbl" id="lbl-location">Location<button type="button" class="info-btn" data-info="location" aria-expanded="false" aria-controls="infoPop" aria-label="About the location filter and Chicagoland">i</button></span><div id="ms-location"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-pay">Pay</span>
+                <div class="ms range-dd" id="dd-pay">
+                  <button type="button" class="ms-btn range-dd-btn" id="payDdBtn" aria-haspopup="true" aria-expanded="false" aria-controls="payDdPanel" aria-labelledby="lbl-pay paySummary"><span class="ms-txt" id="paySummary">Any</span><span class="ms-n" id="payDdN" hidden>1</span><span class="ms-pending" id="pending-pay" hidden title="Selection waiting to be applied"></span><span class="ms-caret" aria-hidden="true">▾</span></button>
+                  <div class="ms-panel range-dd-panel" id="payDdPanel" hidden role="group" aria-labelledby="lbl-pay">
+                    <div class="range" id="range-pay">
+                      <div class="range-vals"><span id="payLoVal">$0</span><span class="range-sep">to</span><span id="payHiVal">$300,000+</span></div>
+                      <div class="range-wrap">
+                        <div class="range-track"></div><div class="range-fill" id="payFill"></div>
+                        <input type="range" class="range-input" id="payLo" min="0" max="300000" step="5000" value="0" aria-label="Minimum annual pay" />
+                        <input type="range" class="range-input" id="payHi" min="0" max="300000" step="5000" value="300000" aria-label="Maximum annual pay" />
+                      </div>
+                      <div class="range-scale"><span>$0</span><span>$300k+</span></div>
+                      <div class="range-foot"><p class="range-count" id="payCount" aria-live="polite"></p><button type="button" class="info-btn" data-info="pay" aria-expanded="false" aria-controls="infoPop" aria-label="About the pay filter">i</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fgroup"><span class="lbl" id="lbl-size">Company size</span>
+                <div class="ms range-dd" id="dd-size">
+                  <button type="button" class="ms-btn range-dd-btn" id="sizeDdBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sizeDdPanel" aria-labelledby="lbl-size sizeSummary"><span class="ms-txt" id="sizeSummary">Any</span><span class="ms-n" id="sizeDdN" hidden>1</span><span class="ms-pending" id="pending-size" hidden title="Selection waiting to be applied"></span><span class="ms-caret" aria-hidden="true">▾</span></button>
+                  <div class="ms-panel range-dd-panel" id="sizeDdPanel" hidden role="group" aria-labelledby="lbl-size">
+                    <div class="range" id="range-size">
+                      <div class="range-vals"><span id="sizeLoVal">1 employee</span><span class="range-sep">to</span><span id="sizeHiVal">10,000+ employees</span></div>
+                      <div class="range-wrap">
+                        <div class="range-track"></div><div class="range-fill" id="sizeFill"></div>
+                        <input type="range" class="range-input" id="sizeLo" min="0" max="7" step="1" value="0" aria-label="Minimum company size in employees" />
+                        <input type="range" class="range-input" id="sizeHi" min="0" max="7" step="1" value="7" aria-label="Maximum company size in employees" />
+                      </div>
+                      <div class="range-scale"><span>1 employee</span><span>10,000+ employees</span></div>
+                      <div class="range-foot"><p class="range-count" id="sizeCount" aria-live="polite"></p><button type="button" class="info-btn" data-info="size" aria-expanded="false" aria-controls="infoPop" aria-label="About the company size filter">i</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fgroup"><span class="lbl" id="lbl-setting">Work setting</span><div id="ms-setting"></div></div>
+            </div>
+            <div class="toggle-row">
+              <button class="tchip" id="tDirect" aria-pressed="false">Direct apply link only<span class="tchip-c" id="tDirectCount"></span></button>
+              <button class="tchip" id="tPay" aria-pressed="false">Pay listed<span class="tchip-c" id="tPayCount"></span></button>
+              <button class="clear-btn" id="clearBtn">Clear all filters</button>
+            </div>
+          </div>
+        </div>
         <div class="saved-searches">
           <span class="fp-sec-label">Saved searches<button type="button" class="info-btn" data-info="savedsearches" aria-expanded="false" aria-controls="infoPop" aria-label="About saved searches">i</button></span>
           <div class="ss-save-row">
@@ -1143,48 +1222,6 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
           </div>
         </div>
 
-        <div class="filtercard" id="filterCard">
-          <div class="filter-body">
-            <span class="fp-sec-label">Filter jobs<button type="button" class="info-btn" data-info="counts" aria-expanded="false" aria-controls="infoPop" aria-label="About the filter counts">i</button></span>
-            <div class="filter-grid">
-              <div class="fgroup"><span class="lbl" id="lbl-branch">Engineering branch<span class="chip-pending" id="pending-branch" hidden></span></span><div id="chip-branch"></div></div>
-              <div class="fgroup"><span class="lbl" id="lbl-industry">Industry</span><div id="ms-industry"></div></div>
-              <div class="fgroup"><span class="lbl" id="lbl-worktype">Work type</span><div id="ms-workType"></div></div>
-              <div class="fgroup"><span class="lbl" id="lbl-exp">Experience<button type="button" class="info-btn" data-info="exp" aria-expanded="false" aria-controls="infoPop" aria-label="About the experience filter">i</button><span class="chip-pending" id="pending-exp" hidden></span></span>
-                <div class="range" id="range-exp">
-                  <div class="range-vals"><span id="expLoVal">0 years</span><span class="range-sep">to</span><span id="expHiVal">20 years</span></div>
-                  <div class="range-wrap">
-                    <div class="range-track"></div><div class="range-fill" id="expFill"></div>
-                    <input type="range" class="range-input" id="expLo" min="0" max="20" step="1" value="0" aria-label="Minimum years of experience a job asks for" />
-                    <input type="range" class="range-input" id="expHi" min="0" max="20" step="1" value="20" aria-label="Maximum years of experience a job asks for" />
-                  </div>
-                  <div class="range-scale"><span>0 years</span><span>20 years</span></div>
-                  <p class="range-count" id="expCount" aria-live="polite"></p>
-                </div>
-              </div>
-              <div class="fgroup"><span class="lbl" id="lbl-location">Location<button type="button" class="info-btn" data-info="location" aria-expanded="false" aria-controls="infoPop" aria-label="About the location filter and Chicagoland">i</button></span><div id="ms-location"></div></div>
-              <div class="fgroup"><span class="lbl" id="lbl-pay">Pay<button type="button" class="info-btn" data-info="pay" aria-expanded="false" aria-controls="infoPop" aria-label="About the pay filter">i</button><span class="chip-pending" id="pending-pay" hidden></span></span>
-                <div class="range" id="range-pay">
-                  <div class="range-vals"><span id="payLoVal">$0</span><span class="range-sep">to</span><span id="payHiVal">$300,000+</span></div>
-                  <div class="range-wrap">
-                    <div class="range-track"></div><div class="range-fill" id="payFill"></div>
-                    <input type="range" class="range-input" id="payLo" min="0" max="300000" step="5000" value="0" aria-label="Minimum annual pay" />
-                    <input type="range" class="range-input" id="payHi" min="0" max="300000" step="5000" value="300000" aria-label="Maximum annual pay" />
-                  </div>
-                  <div class="range-scale"><span>$0</span><span>$300k+</span></div>
-                  <p class="range-count" id="payCount" aria-live="polite"></p>
-                </div>
-              </div>
-              <div class="fgroup"><span class="lbl" id="lbl-size">Company size</span><div id="ms-size"></div></div>
-              <div class="fgroup"><span class="lbl" id="lbl-setting">Work setting</span><div id="ms-setting"></div></div>
-            </div>
-            <div class="toggle-row">
-              <button class="tchip" id="tDirect" aria-pressed="false">Direct apply link only<span class="tchip-c" id="tDirectCount"></span></button>
-              <button class="tchip" id="tPay" aria-pressed="false">Pay listed<span class="tchip-c" id="tPayCount"></span></button>
-              <button class="clear-btn" id="clearBtn">Clear all filters</button>
-            </div>
-          </div>
-        </div>
       </div>
       <div class="fp-foot">
         <div class="fp-match" id="fpMatch" aria-live="polite"></div>
@@ -1201,7 +1238,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
     <span><b id="footerDate">Data updated Dec 18, 2026</b></span>
     <span class="footer-src">Sources: official, Indeed, and LinkedIn postings<button type="button" class="info-btn" data-info="sources" aria-expanded="false" aria-controls="infoPop" aria-label="About the sources for these listings">i</button></span>
     <span class="footer-copy">© 2026 Mohammed Shajiuddin Khan. <a href="https://wa.me/13094103603?text=Hi%20Mohammed%2C%20a%20link%20on%20your%20jobs%20board%20seems%20broken." target="_blank" rel="noopener noreferrer">Link broken? Tell me on WhatsApp</a></span>
-    <span class="footer-visitors" id="visitorLine">Visitors <b id="visTotal">…</b></span>
+    <span class="footer-visitors" id="visitorLine">Visitors <b id="visTotal">0</b></span>
   </div>
 </footer>
 <script>
@@ -1211,6 +1248,11 @@ var PAGE = 48;
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var SIZE_ORDER = ["1-10","11-50","51-200","201-500","501-1,000","1,001-5,000","5,001-10,000","10,000+","Unknown"];
 var SIZE_LABELS = {"1-10":"1–10 employees","11-50":"11–50 employees","51-200":"51–200 employees","201-500":"201–500 employees","501-1,000":"501–1,000 employees","1,001-5,000":"1,001–5,000 employees","5,001-10,000":"5,001–10,000 employees","10,000+":"10,000+ employees","Unknown":"Unknown"};
+/* Company size slider stops, in employees. The slider itself runs
+   over stop indexes 0 to 7 so each step lands on a band boundary
+   from the data, evenly spaced on the track. */
+var SIZE_STOPS = [1, 10, 50, 200, 500, 1000, 5000, 10000];
+var SIZE_BAND_RANGES = {"1-10":[1,10], "11-50":[11,50], "51-200":[51,200], "201-500":[201,500], "501-1,000":[501,1000], "1,001-5,000":[1001,5000], "5,001-10,000":[5001,10000], "10,000+":[10001,Infinity]};
 function sizeBandForN(n){
   if(n<=10) return "1-10";
   if(n<=50) return "11-50";
@@ -1249,21 +1291,23 @@ var DATA = {jobs:[], companies:[], updated:"Dec 18, 2026"};
 /* Multi-select filter state: each key holds a Set of selected values.
    A job passes a group when the group is empty or the job's value is in the set (ANY),
    and it must pass every group that has selections (ALL across groups). */
-/* Experience and pay are dual-thumb ranges, not pick lists. Jobs with
-   no stated years or no posted pay always match their range, however
-   far it narrows. Only jobs that state a figure can fall outside. */
-var RANGE_DEFS = { exp:{min:0, max:20, step:1}, pay:{min:0, max:300000, step:5000} };
+/* Experience, pay, and company size are dual-thumb ranges, not pick
+   lists. Jobs with no stated years, no posted pay, or no stated
+   company size always match their range, however far it narrows.
+   Only jobs that state a figure can fall outside. The size range
+   runs over SIZE_STOPS indexes, 0 to 7. */
+var RANGE_DEFS = { exp:{min:0, max:20, step:1}, pay:{min:0, max:300000, step:5000}, size:{min:0, max:7, step:1} };
 function fullRange(key){ var d = RANGE_DEFS[key]; return {lo:d.min, hi:d.max}; }
 var state = {
   q:"", sort:"fresh",
   direct:false, pay:false, savedOnly:false, shown:PAGE, quick:"",
-  sel: { branch:new Set(), industry:new Set(), workType:new Set(), location:new Set(), size:new Set(), setting:new Set(), firm:new Set(), level:new Set() },
-  ranges: { exp:fullRange("exp"), pay:fullRange("pay") }
+  sel: { branch:new Set(), industry:new Set(), workType:new Set(), location:new Set(), setting:new Set(), firm:new Set(), level:new Set() },
+  ranges: { exp:fullRange("exp"), pay:fullRange("pay"), size:fullRange("size") }
 };
 /* Panel drafts for the sliders and the two toggles, exactly like the
    draft pick sets on the chip and dropdown groups: they drive the
    live counts in the panel and commit only on Apply filters. */
-var rangeDraft = { exp:null, pay:null };
+var rangeDraft = { exp:null, pay:null, size:null };
 var toggleDraft = null;
 var saved = new Set();
 try{ var raw = localStorage.getItem("il-transport-jobs-saved-v1"); if(raw){ JSON.parse(raw).forEach(function(id){ saved.add(id); }); } }catch(e){}
@@ -1279,7 +1323,6 @@ function jobVal(j, key){
   if(key==="workType") return j.workType;
   if(key==="setting") return j.setting;
   if(key==="level") return j.level;
-  if(key==="size") return j.sizeBand || "Unknown";
   return null;
 }
 
@@ -1410,6 +1453,7 @@ var ICON_BM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 
 /* ---------- multi-select widget ---------- */
 var MS = {}; /* key -> {options, container, btn, panel, list, search} */
+var RANGE_DD = {}; /* key -> {btn, panel} for the slider dropdowns */
 function buildMS(key, containerId, labelId, allLabel, options, searchable){
   var wrap = $(containerId);
   var h = '<div class="ms">'
@@ -1669,7 +1713,7 @@ function toggleMS(ms){
 /* Closing a dropdown (outside tap, opening another dropdown) KEEPS any
    unapplied draft ticks; the pending badge shows they are still
    waiting. Closing the whole filter panel without Apply discards them. */
-function closeAllMS(){ Object.keys(MS).forEach(function(k){ closeMS(MS[k]); }); }
+function closeAllMS(){ Object.keys(MS).forEach(function(k){ closeMS(MS[k]); }); closeAllRangeDD(); }
 document.addEventListener("click", function(){ closeAllMS(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeAllMS(); });
 
@@ -1704,6 +1748,13 @@ function jobMatchesRange(j, key, r){
     if(j.minYears==null) return true;
     return j.minYears>=r.lo && j.minYears<=r.hi;
   }
+  if(key==="size"){
+    var band = SIZE_BAND_RANGES[j.sizeBand];
+    if(!band) return true;
+    var loN = r.lo >= SIZE_STOPS.length - 1 ? SIZE_STOPS[r.lo] + 1 : SIZE_STOPS[r.lo];
+    var hiN = r.hi >= SIZE_STOPS.length - 1 ? Infinity : SIZE_STOPS[r.hi];
+    return band[1] >= loN && band[0] <= hiN;
+  }
   if(j.payMaxAnnual==null) return true;
   var mn = (j.payMinAnnual!=null ? j.payMinAnnual : j.payMaxAnnual);
   return j.payMaxAnnual>=r.lo && mn<=r.hi;
@@ -1713,7 +1764,7 @@ function jobMatchesRange(j, key, r){
    group's counts are taken within all the other picks. */
 function jobPasses(j, exceptKey, useDraft){
   if(state.savedOnly && !saved.has(j.id)) return false;
-  var keys = ["firm","branch","industry","workType","size","setting","level"];
+  var keys = ["firm","branch","industry","workType","setting","level"];
   for(var i=0;i<keys.length;i++){
     var k = keys[i];
     if(k===exceptKey) continue;
@@ -1727,6 +1778,7 @@ function jobPasses(j, exceptKey, useDraft){
   if(state.quick==="chicagoland" && j.areaGroup!=="Chicagoland") return false;
   if(exceptKey!=="exp" && !jobMatchesRange(j, "exp", rangeFor("exp", useDraft))) return false;
   if(exceptKey!=="payRange" && !jobMatchesRange(j, "pay", rangeFor("pay", useDraft))) return false;
+  if(exceptKey!=="sizeRange" && !jobMatchesRange(j, "size", rangeFor("size", useDraft))) return false;
   if(exceptKey!=="direct" && toggleFor("direct", useDraft) && !j.applyUrl) return false;
   if(exceptKey!=="payListed" && toggleFor("pay", useDraft) && j.payMaxAnnual==null) return false;
   var q = state.q.trim().toLowerCase();
@@ -1801,8 +1853,8 @@ function refreshFluid(){
   var pc = $("tPayCount");
   if(pc) pc.textContent = payBase.filter(function(j){ return j.payMaxAnnual!=null; }).length;
   syncToggles();
-  ["exp","pay"].forEach(function(key){
-    var base = facetBase(key==="pay" ? "payRange" : "exp");
+  ["exp","pay","size"].forEach(function(key){
+    var base = facetBase(key==="pay" ? "payRange" : key==="size" ? "sizeRange" : "exp");
     var r = rangeFor(key, true);
     var inRange = base.filter(function(j){ return jobMatchesRange(j, key, r); }).length;
     var countEl = $(key+"Count");
@@ -1822,8 +1874,23 @@ function refreshFluid(){
 /* ---------- dual-thumb range sliders ---------- */
 function rangeValLabel(key, v, isHi){
   if(key==="exp") return v + (v===1 ? " year" : " years");
+  if(key==="size"){
+    var n = SIZE_STOPS[Math.max(0, Math.min(SIZE_STOPS.length - 1, v))];
+    return (v >= SIZE_STOPS.length - 1 ? "10,000+" : fmtNum(n)) + (n===1 ? " employee" : " employees");
+  }
   if(isHi && v>=RANGE_DEFS.pay.max) return fmtMoney(v) + "+";
   return fmtMoney(v);
+}
+function rangeSummary(key, r){
+  if(!rangeNarrowed(key, r)) return "Any";
+  if(key==="exp") return r.lo + " to " + r.hi + (r.hi===1 ? " year" : " years") + ", plus years not stated";
+  if(key==="size"){
+    if(r.lo >= SIZE_STOPS.length - 1) return "10,000+ employees, plus size not stated";
+    var loN = SIZE_STOPS[Math.max(0, Math.min(SIZE_STOPS.length - 1, r.lo))];
+    var hiTxt = r.hi >= SIZE_STOPS.length - 1 ? "10,000+" : fmtNum(SIZE_STOPS[r.hi]);
+    return fmtNum(loN) + " to " + hiTxt + " employees, plus size not stated";
+  }
+  return rangeValLabel("pay", r.lo, false) + " to " + rangeValLabel("pay", r.hi, true) + ", plus no pay posted";
 }
 function syncRangeUI(key){
   var lo = $(key+"Lo"), hi = $(key+"Hi");
@@ -1847,12 +1914,23 @@ function syncRangeUI(key){
   lo.style.zIndex = r.lo > d.min + (d.max-d.min)*0.75 ? 3 : 1;
   hi.style.zIndex = 2;
   var pending = $("pending-"+key);
+  var differs = !!(rangeDraft[key] && (r.lo!==state.ranges[key].lo || r.hi!==state.ranges[key].hi));
   if(pending){
-    var a = state.ranges[key];
-    var differs = !!(rangeDraft[key] && (r.lo!==a.lo || r.hi!==a.hi));
     pending.hidden = !differs;
     if(differs) pending.textContent = "•";
   }
+  /* Collapsed dropdown row: label above, selected range summary on
+     the button, a 1 badge when narrowed, pending dot until Apply. */
+  var summary = $(key+"Summary");
+  if(summary) summary.textContent = rangeSummary(key, r);
+  var ddBtn = $(key+"DdBtn");
+  if(ddBtn){
+    ddBtn.classList.toggle("has-sel", rangeNarrowed(key, r));
+    ddBtn.classList.toggle("has-pending", differs);
+    ddBtn.title = rangeSummary(key, r);
+  }
+  var ddN = $(key+"DdN");
+  if(ddN){ ddN.hidden = !rangeNarrowed(key, r); ddN.textContent = "1"; }
 }
 var fluidRaf = null;
 function refreshFluidSoon(){
@@ -1861,9 +1939,46 @@ function refreshFluidSoon(){
     fluidRaf = window.requestAnimationFrame(function(){ fluidRaf = null; refreshFluid(); });
   } else refreshFluid();
 }
+function closeRangeDD(key){
+  var dd = RANGE_DD[key];
+  if(!dd || !dd.panel) return;
+  if(dd.btn) dd.btn.setAttribute("aria-expanded","false");
+  if(dd.panel.hidden) return;
+  if(prefersReducedMotion()){ dd.panel.hidden = true; dd.panel.classList.remove("is-closing","is-opening"); return; }
+  if(dd.panel.classList.contains("is-closing")) return;
+  dd.panel.classList.remove("is-opening");
+  dd.panel.classList.add("is-closing");
+  if(dd._closeTimer) clearTimeout(dd._closeTimer);
+  dd._closeTimer = setTimeout(function(){ dd.panel.hidden = true; dd.panel.classList.remove("is-closing"); dd._closeTimer = null; }, 300);
+}
+function closeAllRangeDD(){ Object.keys(RANGE_DD).forEach(function(k){ closeRangeDD(k); }); }
+function toggleRangeDD(key){
+  var dd = RANGE_DD[key];
+  if(!dd || !dd.panel) return;
+  var opening = dd.panel.hidden || dd.panel.classList.contains("is-closing");
+  /* Only one dropdown open at a time, slider or pick list alike.
+     Closing keeps any unapplied slider draft, exactly as closing a
+     pick list keeps its draft ticks. */
+  closeAllMS();
+  if(opening){
+    if(dd._closeTimer){ clearTimeout(dd._closeTimer); dd._closeTimer = null; }
+    dd.panel.classList.remove("is-closing");
+    dd.panel.hidden = false;
+    if(dd.btn) dd.btn.setAttribute("aria-expanded","true");
+    syncRangeUI(key);
+    refreshFluid();
+    animatePanelOpen(dd);
+  }
+}
 function buildRange(key){
   var lo = $(key+"Lo"), hi = $(key+"Hi");
   if(!lo || !hi) return;
+  var ddBtn = $(key+"DdBtn"), ddPanel = $(key+"DdPanel");
+  if(ddBtn && ddPanel){
+    RANGE_DD[key] = { key:key, btn:ddBtn, panel:ddPanel, _closeTimer:null, _openTimer:null };
+    ddBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleRangeDD(key); });
+    ddPanel.addEventListener("click", function(e){ e.stopPropagation(); });
+  }
   function ensureDraft(){
     if(!rangeDraft[key]){
       var a = state.ranges[key];
@@ -1897,6 +2012,7 @@ var INFO_TEXTS = {
   exp: "Years shown are the minimum each posting asks for. Jobs with no years stated are always included.",
   location: "Chicagoland is the whole Chicago metro together, or pick individual cities. A job naming several places counts under each, so city counts can overlap.",
   pay: "Annual pay as posted. I convert hourly pay to yearly. A job matches if its range overlaps yours. Jobs with no pay posted are always included.",
+  size: "The firm's overall headcount. A firm matches if its size band overlaps your range. Companies with size not stated are always included.",
   sources: "Companies with projects and work across Illinois engineering, public and private. Each role links to its exact posting, official, Indeed, or LinkedIn.",
   savedsearches: "Save the current search and filter picks under a name, then tap it later to bring them back. Saved searches stay in this browser, on this device only."
 };
@@ -1984,7 +2100,8 @@ function updateFabBadge(){
   var b = $("fabBadge"); if(!b) return;
   var n = selCount() + (state.direct?1:0) + (state.pay?1:0) + (state.quick==="chicagoland" ? 1 : 0)
     + (rangeNarrowed("exp", state.ranges.exp) ? 1 : 0)
-    + (rangeNarrowed("pay", state.ranges.pay) ? 1 : 0);
+    + (rangeNarrowed("pay", state.ranges.pay) ? 1 : 0)
+    + (rangeNarrowed("size", state.ranges.size) ? 1 : 0);
   b.hidden = n===0;
   b.textContent = n;
 }
@@ -1996,6 +2113,8 @@ function openFilterPanel(){
   closeAllMS();
   syncSortUI();
   refreshFluid();
+  var fpBodyEl = p.querySelector(".fp-body");
+  if(fpBodyEl) fpBodyEl.scrollTop = 0;
   p.classList.remove("is-closing");
   p.hidden = false;
   if(s) s.hidden = false;
@@ -2009,9 +2128,9 @@ function discardPanelDrafts(){
   Object.keys(MS).forEach(function(k){
     if(MS[k]){ MS[k].draft = null; syncMS(MS[k]); updatePending(MS[k]); }
   });
-  rangeDraft.exp = null; rangeDraft.pay = null;
+  rangeDraft.exp = null; rangeDraft.pay = null; rangeDraft.size = null;
   toggleDraft = null;
-  syncRangeUI("exp"); syncRangeUI("pay");
+  syncRangeUI("exp"); syncRangeUI("pay"); syncRangeUI("size");
   refreshFluid();
 }
 function closeFilterPanel(discardDrafts){
@@ -2067,7 +2186,7 @@ function applyPanelFilters(){
     syncMS(ms);
     updatePending(ms);
   });
-  ["exp","pay"].forEach(function(key){
+  ["exp","pay","size"].forEach(function(key){
     var r = rangeDraft[key];
     if(r){
       var a = state.ranges[key];
@@ -2236,7 +2355,7 @@ function renderJobs(reset){
   $("resultsSub").textContent = fmtNum(list.length) + (list.length===1?" job":" jobs") + (isFiltered() ? " match your filters" : " on the board") + " · Data updated " + DATA.updated;
   renderActiveChips();
   if(!list.length){
-    area.innerHTML = '<div class="empty"><h3>'+(state.savedOnly ? "No saved jobs here yet" : "No jobs match those filters")+'</h3><p>'+(state.savedOnly ? "Tap the bookmark icon on any job card to save it here." : "Try removing a pick from one filter, widening the experience or pay range, or clearing the search term.")+'</p>'
+    area.innerHTML = '<div class="empty"><h3>'+(state.savedOnly ? "No saved jobs here yet" : "No jobs match those filters")+'</h3><p>'+(state.savedOnly ? "Tap the bookmark icon on any job card to save it here." : "Try removing a pick from one filter, widening the experience, pay, or company size range, or clearing the search term.")+'</p>'
       + (state.savedOnly ? '<button type="button" class="cta-secondary" data-empty-browse="1">Browse all jobs</button>' : '<button type="button" class="cta-secondary" data-empty-clear="1">Clear all filters</button>') + '</div>';
     $("loadMoreWrap").hidden = true;
     _restoreScroll();
@@ -2252,10 +2371,11 @@ function renderJobs(reset){
 function selCount(){ var n = 0; Object.keys(state.sel).forEach(function(k){ n += state.sel[k].size; }); return n; }
 function isFiltered(){
   return !!(state.q || state.quick || selCount() || state.direct || state.pay
-    || rangeNarrowed("exp", state.ranges.exp) || rangeNarrowed("pay", state.ranges.pay));
+    || rangeNarrowed("exp", state.ranges.exp) || rangeNarrowed("pay", state.ranges.pay)
+    || rangeNarrowed("size", state.ranges.size));
 }
 
-var GROUP_LABELS = { branch:"Engineering branch", industry:"Industry", workType:"Work type", location:"Location", size:"Company size", setting:"Work setting", firm:"Firm", level:"Level" };
+var GROUP_LABELS = { branch:"Engineering branch", industry:"Industry", workType:"Work type", location:"Location", setting:"Work setting", firm:"Firm", level:"Level" };
 function optLabel(key, v){
   if(!MS[key]) return v;
   var o = MS[key].options.filter(function(x){ return x.v===v; })[0];
@@ -2277,6 +2397,11 @@ function renderActiveChips(){
     var pr = state.ranges.pay;
     chip("Pay: " + rangeValLabel("pay", pr.lo, false) + " to " + rangeValLabel("pay", pr.hi, true)
       + ", plus no pay posted", "rangePay", "");
+  }
+  if(rangeNarrowed("size", state.ranges.size)){
+    var sr = state.ranges.size;
+    chip("Company size: " + rangeValLabel("size", sr.lo, false) + " to " + rangeValLabel("size", sr.hi, true)
+      + ", plus size not stated", "rangeSize", "");
   }
   if(state.direct) chip("Direct apply only", "direct", "");
   if(state.pay) chip("Pay listed", "pay", "");
@@ -2817,7 +2942,8 @@ function makeSnapshot(){
   var selCopy = {};
   Object.keys(state.sel).forEach(function(k){ selCopy[k] = Array.from(state.sel[k]); });
   var rangeCopy = { exp:{lo:state.ranges.exp.lo, hi:state.ranges.exp.hi},
-                    pay:{lo:state.ranges.pay.lo, hi:state.ranges.pay.hi} };
+                    pay:{lo:state.ranges.pay.lo, hi:state.ranges.pay.hi},
+                    size:{lo:state.ranges.size.lo, hi:state.ranges.size.hi} };
   return { savedOnly:!!state.savedOnly, q:state.q||"", sort:state.sort||"fresh", direct:!!state.direct, pay:!!state.pay, quick:state.quick||"", shown:state.shown||PAGE, sel:selCopy, ranges:rangeCopy, view:currentViewName, firm:selectedFirm, jobId:selectedJobId, scrollY:window.scrollY };
 }
 function snapshotsEqual(a, b){
@@ -2858,19 +2984,20 @@ function applySnapshot(snap){
   closeAllMS();
   closeFilterPanel();
   Object.keys(MS).forEach(function(k){ if(MS[k]){ MS[k].draft = null; updatePending(MS[k]); } });
-  rangeDraft.exp = null; rangeDraft.pay = null; toggleDraft = null;
+  rangeDraft.exp = null; rangeDraft.pay = null; rangeDraft.size = null; toggleDraft = null;
   state.q = snap.q || ""; state.sort = snap.sort || "fresh";
   state.direct = !!snap.direct; state.pay = !!snap.pay;
   if(snap.ranges){
     state.ranges.exp = {lo:snap.ranges.exp.lo, hi:snap.ranges.exp.hi};
     state.ranges.pay = {lo:snap.ranges.pay.lo, hi:snap.ranges.pay.hi};
+    state.ranges.size = snap.ranges.size ? {lo:snap.ranges.size.lo, hi:snap.ranges.size.hi} : fullRange("size");
   }
   state.quick = snap.quick || ""; state.savedOnly = !!snap.savedOnly; state.shown = snap.shown || PAGE;
   Object.keys(state.sel).forEach(function(k){ state.sel[k] = new Set(snap.sel && snap.sel[k] ? snap.sel[k] : []); });
   var si = $("searchInput"); if(si) si.value = state.q;
   syncSortUI();
   var sb = $("savedBtn"); if(sb) sb.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
-  syncRangeUI("exp"); syncRangeUI("pay");
+  syncRangeUI("exp"); syncRangeUI("pay"); syncRangeUI("size");
   syncAllMS();
   selectedFirm = snap.firm || null;
   companyOpen = !!(snap.view === "companies" && snap.firm);
@@ -2990,8 +3117,7 @@ function setupFilters(){
   });
   buildMS("location", "ms-location", "lbl-location", "All locations", locOpts, true);
   buildRange("pay");
-  var szc = countsBy(jobs, function(j){ return j.sizeBand || "Unknown"; });
-  buildMS("size", "ms-size", "lbl-size", "Any company size", SIZE_ORDER.filter(function(k){ return szc[k]; }).map(function(k){ return {v:k, t:SIZE_LABELS[k], c:szc[k]}; }), false);
+  buildRange("size");
   var sc = countsBy(jobs, function(j){ return j.setting; });
   var settingOrder = ["Office","Hybrid","Remote","Field / Site","Both office and field","Not stated"];
   buildMS("setting", "ms-setting", "lbl-setting", "All work settings",
@@ -3021,11 +3147,12 @@ function clearFilters(rerender){
   Object.keys(state.sel).forEach(function(k){ state.sel[k].clear(); });
   state.ranges.exp = fullRange("exp");
   state.ranges.pay = fullRange("pay");
+  state.ranges.size = fullRange("size");
   Object.keys(MS).forEach(function(k){ if(MS[k]){ MS[k].draft = null; updatePending(MS[k]); } });
-  rangeDraft.exp = null; rangeDraft.pay = null;
+  rangeDraft.exp = null; rangeDraft.pay = null; rangeDraft.size = null;
   toggleDraft = null;
   $("searchInput").value="";
-  syncRangeUI("exp"); syncRangeUI("pay");
+  syncRangeUI("exp"); syncRangeUI("pay"); syncRangeUI("size");
   syncAllMS();
   if(rerender!==false) renderJobs(true);
 }
@@ -3040,7 +3167,7 @@ function applyQuick(kind){
     else if(kind==="entry") state.ranges.exp = {lo:0, hi:2};
     else if(kind==="pay") state.pay=true;
     else if(kind==="direct") state.direct=true;
-    syncRangeUI("exp"); syncRangeUI("pay");
+    syncRangeUI("exp"); syncRangeUI("pay"); syncRangeUI("size");
     syncAllMS();
   }
   state.savedOnly=false; $("savedBtn").setAttribute("aria-pressed","false");
@@ -3067,13 +3194,13 @@ function persistSavedSearches(){
 function captureSearchState(){
   var sel = {};
   Object.keys(state.sel).forEach(function(k){ sel[k] = Array.from(selFor(k, true)); });
-  var er = rangeFor("exp", true), pr = rangeFor("pay", true);
+  var er = rangeFor("exp", true), pr = rangeFor("pay", true), sr = rangeFor("size", true);
   return {
     q: ($("searchInput") ? $("searchInput").value : state.q) || "",
     sort: state.sort, quick: state.quick || "",
     direct: toggleFor("direct", true), pay: toggleFor("pay", true),
     sel: sel,
-    ranges: { exp:{lo:er.lo, hi:er.hi}, pay:{lo:pr.lo, hi:pr.hi} }
+    ranges: { exp:{lo:er.lo, hi:er.hi}, pay:{lo:pr.lo, hi:pr.hi}, size:{lo:sr.lo, hi:sr.hi} }
   };
 }
 function searchSummary(st){
@@ -3084,8 +3211,9 @@ function searchSummary(st){
     if(vals.length) parts.push(GROUP_LABELS[k] + ": " + vals.map(function(v){ return optLabel(k, v); }).join(", "));
   });
   if(st.quick === "chicagoland" && !((st.sel && st.sel.location) || []).length) parts.push("Location: Chicagoland");
-  if(st.ranges && rangeNarrowed("exp", st.ranges.exp)) parts.push("Experience: " + rangeValLabel("exp", st.ranges.exp.lo, false) + " to " + rangeValLabel("exp", st.ranges.exp.hi, true) + ", plus years not stated");
-  if(st.ranges && rangeNarrowed("pay", st.ranges.pay)) parts.push("Pay: " + rangeValLabel("pay", st.ranges.pay.lo, false) + " to " + rangeValLabel("pay", st.ranges.pay.hi, true) + ", plus no pay posted");
+  if(st.ranges && st.ranges.exp && rangeNarrowed("exp", st.ranges.exp)) parts.push("Experience: " + rangeValLabel("exp", st.ranges.exp.lo, false) + " to " + rangeValLabel("exp", st.ranges.exp.hi, true) + ", plus years not stated");
+  if(st.ranges && st.ranges.pay && rangeNarrowed("pay", st.ranges.pay)) parts.push("Pay: " + rangeValLabel("pay", st.ranges.pay.lo, false) + " to " + rangeValLabel("pay", st.ranges.pay.hi, true) + ", plus no pay posted");
+  if(st.ranges && st.ranges.size && rangeNarrowed("size", st.ranges.size)) parts.push("Company size: " + rangeValLabel("size", st.ranges.size.lo, false) + " to " + rangeValLabel("size", st.ranges.size.hi, true) + ", plus size not stated");
   if(st.direct) parts.push("Direct apply only");
   if(st.pay) parts.push("Pay listed");
   return parts.length ? parts.join(" · ") : "All jobs, no filters";
@@ -3137,10 +3265,13 @@ function applySavedSearch(item){
     state.sel[k] = new Set(vals);
     if(MS[k]){ MS[k].draft = null; updatePending(MS[k]); }
   });
-  ["exp","pay"].forEach(function(key){
+  ["exp","pay","size"].forEach(function(key){
     var d = RANGE_DEFS[key], r = (st.ranges && st.ranges[key]) || fullRange(key);
-    var lo = Math.max(d.min, Math.min(d.max, Number(r.lo) || d.min));
-    var hi = Math.max(d.min, Math.min(d.max, Number(r.hi) || d.max));
+    var loRaw = Number(r.lo), hiRaw = Number(r.hi);
+    var lo = Math.max(d.min, Math.min(d.max, isFinite(loRaw) ? loRaw : d.min));
+    var hi = Math.max(d.min, Math.min(d.max, isFinite(hiRaw) ? hiRaw : d.max));
+    lo = Math.max(d.min, Math.min(d.max, d.min + Math.round((lo - d.min) / d.step) * d.step));
+    hi = Math.max(d.min, Math.min(d.max, d.min + Math.round((hi - d.min) / d.step) * d.step));
     if(hi < lo) hi = lo;
     state.ranges[key] = { lo:lo, hi:hi };
     rangeDraft[key] = null;
@@ -3291,6 +3422,7 @@ function bind(){
       else if(group==="pay"){ state.pay=false; if(toggleDraft) toggleDraft.pay=false; }
       else if(group==="rangeExp"){ state.ranges.exp = fullRange("exp"); rangeDraft.exp=null; syncRangeUI("exp"); }
       else if(group==="rangePay"){ state.ranges.pay = fullRange("pay"); rangeDraft.pay=null; syncRangeUI("pay"); }
+      else if(group==="rangeSize"){ state.ranges.size = fullRange("size"); rangeDraft.size=null; syncRangeUI("size"); }
       else { state.sel[group].delete(value); if(MS[group]){ MS[group].draft=null; syncMS(MS[group]); } }
       if(state.quick!=="chicagoland") state.quick=""; renderJobs(true); recordHistory(); return;
     }
@@ -3307,11 +3439,13 @@ function updateSavedCount(){ $("savedCount").textContent = saved.size; }
 /* Shared unique visitor count. Each browser is counted once ever
    in the total, never again on later days, so the number stays as
    close as a browser count can get to how many individuals the
-   board has helped. The existing total carries over, and a browser
-   already counted keeps its permanent local flag and only reads
-   the shared value. The footer line is visible from the start with
-   a loading mark, so a slow counter never looks like a missing
-   one. The count is fetched with a timeout and retried: the first
+   board has helped. The count was reset to zero on December 19,
+   2026 with a fresh counter key and a fresh local flag, so every
+   browser counts once from that reset, including browsers counted
+   before it, and the old total does not carry over. The footer
+   line is visible from the start showing 0, so a slow counter
+   never looks like a missing one. The count is fetched with a
+   timeout and retried: the first
    attempt counts the visit (hit) only when this browser has never
    been counted, and the retries only read (get), so a counting
    request whose response was lost still displays the real shared
@@ -3360,11 +3494,11 @@ function updateVisitorCount(){
     }
     var hasTotalFlag = false, storageOk = true;
     try{
-      hasTotalFlag = !!localStorage.getItem("iej-v-total");
+      hasTotalFlag = !!localStorage.getItem("iej-v-total-20261219");
     }catch(eStore){ storageOk = false; }
     var needHitTotal = storageOk && !hasTotalFlag;
-    loadCount("visitors-total", needHitTotal, function(val, wasHit){
-      if(wasHit){ try{ localStorage.setItem("iej-v-total","1"); }catch(eSet){} }
+    loadCount("visitors-total-20261219", needHitTotal, function(val, wasHit){
+      if(wasHit){ try{ localStorage.setItem("iej-v-total-20261219","1"); }catch(eSet){} }
       if(vt && line){ vt.textContent = String(val); line.hidden = false; }
     }, function(){
       if(line) line.hidden = true;
@@ -3440,7 +3574,9 @@ function initWithData(d){
    ["navFirmCount",DATA.companies.length],["compIntroCount",DATA.companies.length],["howFirmCount",DATA.companies.length],
    ["aboutJobCount",DATA.jobs.length],["aboutFirmCount",DATA.companies.length]
   ].forEach(function(pair){ var el = $(pair[0]); if(el) el.textContent = fmtNum(pair[1]); });
-  setupFilters(); bind(); animateViewEnter("home"); updateSavedCount(); renderJobs(true); initHistory();
+  setupFilters(); bind(); updateSavedCount(); renderJobs(true);
+  animateViewEnter("home");
+  initHistory();
 }
 function loadEmbeddedData(){
   return fetch("assets/data.json").then(function(r){ if(!r.ok) throw new Error("data"); return r.json(); }).then(function(d){
