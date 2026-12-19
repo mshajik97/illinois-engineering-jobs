@@ -9,27 +9,25 @@ Tagline: A hand-kept job board for Illinois
 
 ## What this is
 
-- Current open roles at firms working on IDOT and Illinois Tollway projects, plus other Illinois engineering firms added in the comprehensive pass.
-- 800 open jobs and 195 firms at the last full rebuild on Nov 11, 2026.
-- Each listing shows firm, job title, location, IDOT district, discipline, work setting, experience needed, license needed, pay when posted, date posted, and a direct link to apply on the firm site when an exact posting link exists.
-- Roles with no exact official link are kept as leads and read "No official link found" until an exact link, or a labelled Indeed or LinkedIn fallback, is verified.
-- The board is view only. There is no download or export of the full board. Please share the link, not copies, so people always see the current version.
+- Current open roles at companies with real projects and work across Illinois engineering, public and private. Civil, mechanical, electrical, industrial, architecture, manufacturing, and more.
+- 1,621 open jobs and 556 companies at the expanded board launch on Dec 19, 2026, data updated Dec 18, 2026.
+- Each listing shows firm, job title, location, engineering branch, industry, work type, work setting, experience needed, license where the posting states it, pay when posted, date posted, and a direct apply link.
+- Every job on the board has an official firm link, or a labelled Indeed or LinkedIn fallback. Jobs with no link are not shown.
+- The board is view only. Please share the link, not copies, so people always see the current version.
 
 ## How the data stays current
 
-- Firms are checked in 10 groups, about 10 percent of jobs per run, one group every 4 days. A full cycle is about 40 days.
-- After every worksheet run: rebuild the shared spreadsheet copy, regenerate data.json, refresh the web app, and publish data.json to GitHub Pages (gh-pages first, then main).
-- Top 20 new roles sweep and the whole sheet duplicate check run only on Group 1 and Group 6 runs.
-- Quarterly check for new IDOT PTBs and Tollway PSBs. Watermarks at launch: PTB 221 and PSB 26-2. First quarterly check about Feb 6, 2027.
-- Lead phase out: in each group run, that group's leads get one fresh exact link attempt, then an Indeed or LinkedIn fallback check. Still linkless leads are flagged in the master and removed from the shared copy and the web app for that cycle, and rechecked in later cycles.
+- Firms are checked in rotation slices every three days, links re-verified on official careers boards, new roles added, closed roles removed, duplicates merged.
+- After every worksheet run: rebuild the shared spreadsheet copy, regenerate data.json, refresh the web app, and publish to GitHub Pages, gh-pages first, then main.
+- New companies are added when there is evidence of real work, a public award, a large project, a plant expansion, or a well known engineering presence in Illinois.
 - Link rule: every Apply link must be the exact posting link for that job, never a general careers page, board home, or search page.
 
 ## Site structure
 
-- Home: landing view, welcome and tagline, live counts, Browse the jobs, entry tiles, and Popular quick starts that open Jobs with a filter already applied. Clicking the site name goes Home from anywhere.
-- Jobs: search, filters, sort, job cards, Saved, back navigation, and Top and Bottom jump buttons.
-- Companies: one row per firm, size, districts active in, projects won, and open roles now.
-- How It Works: plain visitor guide, four steps, badge glossary, why this exists, and LinkedIn and WhatsApp contact for broken links.
+- Home: landing view, welcome and tagline, live counts, entry tiles. Clicking the site name goes Home from anywhere.
+- Jobs: compact sticky search, fluid filters with engineering branch first, industry and work type dropdowns, pay and experience range sliders, cities plus Chicagoland location, sort, saved jobs, saved searches, job cards.
+- Companies: one row per firm, size, projects and work, and open roles now.
+- How It Works: plain visitor guide, why this exists, and LinkedIn and WhatsApp contact for broken links.
 - About: Mohammed's portfolio, timeline, selected projects, credentials, and resume downloads.
 
 ## Change log
@@ -202,3 +200,13 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 ## 2026-12-18, data refresh (Group 4 quarter 2), live Dec 18, 2026
 
 - Dataset updated to Dec 18, 2026: 880 jobs, 206 firms shown. Slice checked: Mackie Consultants; Program Management & Control Services (PMCS); Fehr Graham; T2 UES, Inc.; Hurst-Rosche. New firm on the board: Sargent & Lundy, Chicago and Warrenville, with 8 roles. 33 new roles added in total, including 21 Fehr Graham roles across Illinois offices, 3 Mackie surveying roles, and a PMCS Resident Engineer role. 3 roles marked closed and 6 lead rows flagged as removed from the shared copy. Data updated date and Companies firm count strings in index.html updated to Dec 18, 2026 and 206 firms in the same regular publication push. Location tree logic unchanged.
+- Commits: gh-pages data/index 548d41a8357d35b5adc55a882d938f488e7b0631 and README 0a618d5ecda2482c9469d5cd25479988d5fd4ed5; main data/index bd143581ba276a357dbf59e3d7cb8a2627798acc and README bc36e86d59f0c1d2d6f60e28d065654bd6a37b2a.
+
+## 2026-12-19, expanded board launch, live Dec 19, 2026
+
+- Board expanded beyond transportation to all non-IT, non-computer-science, non-tech engineering in Illinois. Civil, mechanical, electrical, industrial, architecture, environmental, chemical and process, manufacturing, surveying, and other engineering, at companies with real projects and work, public and private, including big construction, design firms, plants, hospitals, universities, utilities, and developers. Famous companies may be added for being famous. Engineering management included. No experience cap, all levels. Estimator and similar roles at all levels. License recorded only where the posting states it.
+- Launch totals, data updated Dec 18, 2026: 1,621 jobs, 556 companies shown, every job linked, 1,171 official firm links, 8 Indeed, 442 LinkedIn. No-link lead jobs removed from the board.
+- Filters rebuilt simple and fluid. Engineering branch first, industry and work type dropdowns, counts reshape with each pick, pay and experience dual range sliders with jobs where pay or years are not stated always included, license filter removed, location cities plus Chicagoland with districts discarded, saved searches, compact sticky search, small info windows instead of long notes.
+- About wording updated to the wider scope. Title Civil Engineering Professional. SDI role Sep 2026 to Dec 2026. Visitor counter counts each browser once ever, total only, no daily entry.
+- Shared spreadsheet rebuilt with Engineering Branch, Industry, and Work Type columns, no district columns, replaced in Drive keeping the same file and link.
+- Commits: gh-pages index bcae33b5a1dbe87897a204220c7dcde4887620aa, data ed354e0b4bb7bef73663d2bb99d338586d71b737, assets data d1c3235b9594681cbe670a041f20b254c57b296d; main index aa5fc09f7f2d0385823d9475231c1872f2f5b464, data fa2c20d796ea62a9245fb823d77d119118a26c7c, assets data ca04dab6207ebd6f297147a158b43e9d52b28f96. Files pushed separately because the combined snapshot exceeded the request size limit.
