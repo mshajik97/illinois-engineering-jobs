@@ -25,7 +25,7 @@ Tagline: A hand-kept job board for Illinois
 ## Site structure
 
 - Home: landing view, welcome and tagline, live counts, entry tiles. Clicking the site name goes Home from anywhere.
-- Jobs: compact sticky search, fluid filters with engineering branch first, industry and work type dropdowns, pay and experience range sliders, cities plus Chicagoland location, sort, saved jobs, saved searches, job cards.
+- Jobs: compact sticky search, fluid filters with engineering branch first, industry and work type dropdowns, experience, pay, and company size range sliders inside dropdown rows, cities plus Chicagoland location, sort, saved jobs, saved searches, job cards.
 - Companies: one row per firm, size, projects and work, and open roles now.
 - How It Works: plain visitor guide, why this exists, and LinkedIn and WhatsApp contact for broken links.
 - About: Mohammed's portfolio, timeline, selected projects, credentials, and resume downloads.
@@ -210,3 +210,11 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - About wording updated to the wider scope. Title Civil Engineering Professional. SDI role Sep 2026 to Dec 2026. Visitor counter counts each browser once ever, total only, no daily entry.
 - Shared spreadsheet rebuilt with Engineering Branch, Industry, and Work Type columns, no district columns, replaced in Drive keeping the same file and link.
 - Commits: gh-pages index bcae33b5a1dbe87897a204220c7dcde4887620aa, data ed354e0b4bb7bef73663d2bb99d338586d71b737, assets data d1c3235b9594681cbe670a041f20b254c57b296d; main index aa5fc09f7f2d0385823d9475231c1872f2f5b464, data fa2c20d796ea62a9245fb823d77d119118a26c7c, assets data ca04dab6207ebd6f297147a158b43e9d52b28f96. Files pushed separately because the combined snapshot exceeded the request size limit.
+- README commits: gh-pages 11bbc86af5dc34bf7acde5a28e6ce5e08b7278df; main a7595a7df42d2f4f3ae66e8d80e4b1faf4ef92de.
+
+## 2026-12-19, dropdown sliders and visitor count reset, live Dec 19, 2026
+
+- Company size became a dual range slider like pay, scale 1 to 10,000+ employees, size-not-stated companies always included.
+- Experience, pay, and company size sliders moved inside dropdown rows matching industry and work type, collapsed showing Any or the selected range, tap to open the slider. Panel reads cleaner. Fluid counts, saved searches, badge, and Clear all unchanged.
+- Visitor count reset to zero on Dec 19, 2026 with a fresh counter key, each browser counted once ever from the reset, footer shows total only, no daily entry.
+- Board opens on Home normally. Counts unchanged, 1,621 jobs and 556 companies, data updated Dec 18, 2026.
