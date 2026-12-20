@@ -273,10 +273,12 @@ a{color:var(--accent)}
 @media (max-width:700px){.detail-rows{grid-template-columns:1fr}}
 .detail-subhead{margin:1.35rem 0 .25rem;font-size:1.15rem}
 .detail-note{color:var(--muted);font-size:.88rem}
-.desc-text p{margin:.6rem 0;color:#3d443a;max-width:72ch;line-height:1.65}
-.desc-head{font-family:"Poppins","Source Serif 4",Georgia,serif;font-size:1.02rem;font-weight:700;color:var(--ink);margin:1.3rem 0 .3rem}
-.desc-text ul,.desc-text ol{margin:.45rem 0 .85rem;padding-left:1.4rem;color:#3d443a;max-width:72ch}
-.desc-text li{margin:.34rem 0;line-height:1.55}
+.desc-text{overflow-wrap:break-word}
+.desc-text p{margin:.65rem 0;color:#3d443a;max-width:72ch;line-height:1.65}
+.desc-head{font-family:"Poppins","Source Serif 4",Georgia,serif;font-size:1.02rem;font-weight:700;color:var(--ink);margin:1.45rem 0 .35rem}
+.desc-text>.desc-head:first-child{margin-top:.55rem}
+.desc-text ul,.desc-text ol{margin:.45rem 0 .9rem;padding-left:1.4rem;color:#3d443a;max-width:72ch}
+.desc-text li{margin:.38rem 0;line-height:1.6}
 .desc-text li::marker{color:var(--accent);font-weight:700}
 .desc-lead{margin:.85rem 0 .15rem;color:var(--ink)}
 .desc-lead b{font-weight:700}
@@ -657,7 +659,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
       <div class="nav-menu-label">Menu</div>
       <button class="nav-item" role="tab" id="tab-home" aria-selected="true" data-view="home"><span class="nav-main">Home<span class="nav-desc">Welcome and where to go first</span></span><span class="nav-current" data-current-badge>Current</span></button>
       <button class="nav-item" role="tab" id="tab-jobs" aria-selected="false" data-view="jobs"><span class="nav-main">Jobs<span class="nav-desc">Search and filter all open roles</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
-      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The <span id="navFirmCount">558</span> firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
+      <button class="nav-item" role="tab" id="tab-companies" aria-selected="false" data-view="companies"><span class="nav-main">Companies<span class="nav-desc">The <span id="navFirmCount">660</span> firms tracked on this board</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-how" aria-selected="false" data-view="how"><span class="nav-main">How It Works<span class="nav-desc">What this board is and how to use it</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
       <button class="nav-item" role="tab" id="tab-about" aria-selected="false" data-view="about"><span class="nav-main">About<span class="nav-desc">Mohammed's portfolio, experience, and projects</span></span><span class="nav-current" data-current-badge hidden>Current</span></button>
     </nav>
@@ -708,7 +710,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
         <button type="button" class="home-tile" data-goto="jobs">
           <span class="home-tile-eyebrow"><b id="homeTileJobs">–</b> open roles</span>
           <span class="home-tile-title">Jobs</span>
-          <span class="home-tile-desc">Search and filter every open role by engineering branch, industry, work type, experience, location, pay, and company size.</span>
+          <span class="home-tile-desc">Search and filter every open role by engineering branch, job level, industry, work type, experience, location, pay, and company size.</span>
           <span class="home-tile-go">Browse jobs &rarr;</span>
         </button>
         <button type="button" class="home-tile" data-goto="companies">
@@ -798,7 +800,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
     <div class="view-head view-head-companies">
       <p class="vh-kicker">Directory</p>
       <h2>Companies</h2>
-      <p>The <span id="compIntroCount">558</span> companies behind these jobs, from big construction and design firms to plants, hospitals, universities, utilities, and developers, and where they work.</p>
+      <p>The <span id="compIntroCount">660</span> companies behind these jobs, from big construction and design firms to plants, hospitals, universities, utilities, and developers, and where they work.</p>
     </div>
     <div id="companyDetailWrap" hidden>
       <div class="jobs-backbar">
@@ -841,7 +843,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
     <div class="guide-opening">
       <h2>Welcome to Illinois Engineering Jobs.</h2>
       <p>This board is for <b>engineering students, recent graduates, and working engineers</b> who want to see what is open across Illinois in one place. Every listing here is a real opening at a company with projects and work in Illinois, public or private, linked to its exact posting, on the firm's own careers page or on Indeed or LinkedIn, and kept current by hand. No accounts and nothing to pay. You find the role here, and you apply through that posting.</p>
-      <p>I track open roles at <span id="howFirmCount">558</span> companies across Illinois engineering, public and private, and link each one to its exact posting, official, Indeed, or LinkedIn.</p>
+      <p>I track open roles at <span id="howFirmCount">660</span> companies across Illinois engineering, public and private, and link each one to its exact posting, official, Indeed, or LinkedIn.</p>
       <p>Questions, a correction, or just want to say hello? Reach me either way:</p>
       <div class="contact-row">
         <a class="contact-btn solid" href="https://www.linkedin.com/in/mohammed-shajiuddin-khan-307328133" target="_blank" rel="noopener noreferrer">Connect with me on LinkedIn</a>
@@ -858,7 +860,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
       <h3>How to use this board</h3>
       <p class="sec-lede">Four steps take you from landing here to an application through a job's own posting.</p>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><h4>Search or filter</h4><p>In Jobs, use the search box for a title, firm, city, or keyword, or open Filters and pick. Every filter accepts several picks at once, so you can choose a few branches, industries, work types, or places together, and tap Experience, Pay, or Company size to open its range slider. Counts update as you pick.</p></div></div>
+        <div class="step"><span class="num">1</span><div><h4>Search or filter</h4><p>In Jobs, use the search box for a title, firm, city, or keyword, or open Filters and pick. Every filter accepts several picks at once, so you can choose a few branches, job levels, industries, work types, or places together, and tap Experience, Pay, or Company size to open its range slider. Counts update as you pick.</p></div></div>
         <div class="step"><span class="num">2</span><div><h4>Read the labels</h4><p>Each card carries plain labels for experience level, license, and pay. The glossary right below shows each label exactly as it appears on a card, so there are no surprises when you start browsing.</p></div></div>
         <div class="step"><span class="num">3</span><div><h4>Apply through the posting</h4><p>Tap <b>Apply</b> and you go straight to that job's exact posting, on the firm's own site or on Indeed or LinkedIn, as the button says. That is where you apply. Nothing is applied for, uploaded, or collected on this page.</p></div></div>
         <div class="step"><span class="num">4</span><div><h4>Save jobs for later</h4><p>Tap the bookmark on any card to add it to your Saved list, then tap <b>Saved</b> at the top to see only those roles. Your list stays on your own device, no account is needed, and clearing your browser data clears it.</p></div></div>
@@ -873,7 +875,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
         <div class="gloss-row"><div class="gloss-sample"><span class="apply-btn" aria-hidden="true">Apply on firm site</span></div><p><b>Apply button.</b> This job links straight to its exact posting. The button says where, the firm's own site, Indeed, or LinkedIn. Tap it and apply there.</p></div>
         <div class="gloss-row"><div class="gloss-sample"><span class="pay">$85,000 – $105,000 / yr</span></div><p><b>Posted pay.</b> The firm's range as an annual amount, so hourly and salary postings compare side by side. Hourly pay shows the firm's own wording underneath, marked with ≈.</p></div>
         <div class="gloss-row"><div class="gloss-sample"><span class="pay pay-none">No pay posted</span></div><p><b>No pay posted.</b> The firm did not list pay in its posting. It does not mean the role is unpaid, only that the posting itself gives no figure.</p></div>
-        <div class="gloss-row"><div class="gloss-sample"><span class="badge level">3-5 years</span><span class="badge">Manufacturing Plants</span><span class="badge">Chicagoland</span></div><p><b>Level, industry, and area badges.</b> Experience band, the industry the work sits in, and Chicagoland or the rest of Illinois. Branch and work type sit under the title.</p></div>
+        <div class="gloss-row"><div class="gloss-sample"><span class="badge level">3-5 years</span><span class="badge">Manufacturing Plants</span><span class="badge">Chicagoland</span></div><p><b>Level, industry, and area badges.</b> The experience band the posting asks for, or its job level where it states no years, then the industry the work sits in, and Chicagoland or the rest of Illinois. Branch and work type sit under the title.</p></div>
         <div class="gloss-row"><div class="gloss-sample"><span class="badge pe-req">PE required</span><span class="badge">EIT / EI required</span></div><p><b>License badges.</b> Shown only where the posting states a license or certification, such as PE required or PE preferred. No badge means none was mentioned.</p></div>
         <div class="gloss-row"><div class="gloss-sample"><span class="size-band">201–500 employees</span></div><p><b>Company size.</b> The firm's overall headcount band, shown on Companies and available as a filter, so you can favor small local firms or large national ones.</p></div>
       </div>
@@ -1102,6 +1104,7 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
             <span class="fp-sec-label">Filter jobs<button type="button" class="info-btn" data-info="counts" aria-expanded="false" aria-controls="infoPop" aria-label="About the filter counts">i</button></span>
             <div class="filter-grid">
               <div class="fgroup"><span class="lbl" id="lbl-branch">Engineering branch<span class="chip-pending" id="pending-branch" hidden></span></span><div id="chip-branch"></div></div>
+              <div class="fgroup"><span class="lbl" id="lbl-joblevel">Job level<button type="button" class="info-btn" data-info="joblevel" aria-expanded="false" aria-controls="infoPop" aria-label="About the job level filter">i</button></span><div id="ms-jobLevel"></div></div>
               <div class="fgroup"><span class="lbl" id="lbl-industry">Industry</span><div id="ms-industry"></div></div>
               <div class="fgroup"><span class="lbl" id="lbl-worktype">Work type</span><div id="ms-workType"></div></div>
               <div class="fgroup"><span class="lbl" id="lbl-exp">Experience</span>
@@ -1322,7 +1325,7 @@ function jobVal(j, key){
   if(key==="industry") return j.industry;
   if(key==="workType") return j.workType;
   if(key==="setting") return j.setting;
-  if(key==="level") return j.level;
+  if(key==="level") return j.jobLevel;
   return null;
 }
 
@@ -1769,7 +1772,12 @@ function jobPasses(j, exceptKey, useDraft){
     var k = keys[i];
     if(k===exceptKey) continue;
     var set = selFor(k, useDraft);
-    if(set.size && !set.has(jobVal(j, k))) return false;
+    if(set.size){
+      var v = jobVal(j, k);
+      /* Every job carries a figured job level, so narrowing the
+         Job level filter shows only the levels picked. */
+      if(!set.has(v)) return false;
+    }
   }
   if(exceptKey!=="location"){
     var loc = selFor("location", useDraft);
@@ -2010,6 +2018,7 @@ function buildRange(key){
 var INFO_TEXTS = {
   counts: "Counts update as you pick. Each number shows what is left within your other picks.",
   exp: "Years shown are the minimum each posting asks for. Jobs with no years stated are always included.",
+  joblevel: "Every job on the board has a level. Intern and Executive come from the title. Entry level is 0 to 2 years, Mid level 3 to 5, Senior 6 plus or a senior, lead, principal, or manager title. When a posting states no years, its level is figured from the title, the experience and responsibilities it describes, the license it asks for, and its pay.",
   location: "Chicagoland is the whole Chicago metro together, or pick individual cities. A job naming several places counts under each, so city counts can overlap.",
   pay: "Annual pay as posted. I convert hourly pay to yearly. A job matches if its range overlaps yours. Jobs with no pay posted are always included.",
   size: "The firm's overall headcount. A firm matches if its size band overlaps your range. Companies with size not stated are always included.",
@@ -2294,6 +2303,12 @@ function payHTML(j){
 }
 
 /* ---------- job cards ---------- */
+/* The level badge shows the experience band the posting states, or
+   the job's figured level where it states no years, so every card
+   carries a level. */
+function levelBadgeText(j){
+  return (j.level && j.level!=="Not stated") ? j.level : (j.jobLevel || j.level);
+}
 function jobCard(j){
   var isSaved = saved.has(j.id);
   var licBadge = "";
@@ -2302,7 +2317,7 @@ function jobCard(j){
   }
   var longExp = j.experience && j.experience.length>150;
   var h = '<article class="card">';
-  h += '<div class="card-top"><span class="badge level">'+esc(j.level)+'</span>'+licBadge+'<span class="badge">'+esc(j.industry)+'</span><span class="badge">'+esc(j.areaGroup)+'</span></div>';
+  h += '<div class="card-top"><span class="badge level">'+esc(levelBadgeText(j))+'</span>'+licBadge+'<span class="badge">'+esc(j.industry)+'</span><span class="badge">'+esc(j.areaGroup)+'</span></div>';
   h += '<div class="firm-row"><div><h3><button type="button" class="title-link" data-open-job="'+j.id+'" aria-label="View details for '+esc(j.title)+'">'+esc(j.title)+'</button></h3><div><button type="button" class="firm-link" data-open-company="'+esc(j.firm)+'" aria-label="View the company page for '+esc(j.firm)+'">'+esc(j.firm)+'</button></div></div>';
   h += '<button class="bookmark" data-save="'+j.id+'" aria-pressed="'+isSaved+'" aria-label="'+(isSaved?"Remove bookmark for ":"Bookmark ")+esc(j.title)+'" title="Save this job on this device">'+ICON_BM+'</button></div>';
   h += '<div class="meta"><span>'+ICON_PIN+esc(j.location)+'</span><span>'+ICON_BLDG+esc(j.branch)+' · '+esc(j.workType)+'</span>'
@@ -2375,7 +2390,7 @@ function isFiltered(){
     || rangeNarrowed("size", state.ranges.size));
 }
 
-var GROUP_LABELS = { branch:"Engineering branch", industry:"Industry", workType:"Work type", location:"Location", setting:"Work setting", firm:"Firm", level:"Level" };
+var GROUP_LABELS = { branch:"Engineering branch", industry:"Industry", workType:"Work type", location:"Location", setting:"Work setting", firm:"Firm", level:"Job level" };
 function optLabel(key, v){
   if(!MS[key]) return v;
   var o = MS[key].options.filter(function(x){ return x.v===v; })[0];
@@ -2581,7 +2596,24 @@ function cleanItem(s){
 
 /* Split a block of prose into headed sections. A heading is a short
    phrase ending in a colon at the start of the text or right after a
-   sentence end, e.g. "Key responsibilities:", "What We're Looking For:". */
+   sentence end, e.g. "Key responsibilities:", "What We're Looking
+   For:". A colon inside an ordinary sentence is not a heading, so a
+   candidate has to read like one: a known section word, a short
+   title phrase, or one of the lead-ins postings actually use. */
+var HEADING_KEYWORD = /(responsibilit|qualification|requirement|duties|functions|summary|overview|benefits|compensation|salary|pay|what you|what we|your role|the role|about|education|experience|skills|knowledge|licensure|certification|screening|arrangement|onsite|remote|hybrid|travel|department|location|position|highlights|background|credentials|opportunity|commitment|looking for|asked to|hiring range|acceptable forms|perks|discipline|included|setting)/i;
+function isHeadingCandidate(cand){
+  var words = cand.split(/\s+/);
+  if(cand.length > 60 || words.length > 11) return false;
+  if(!/[A-Za-z]/.test(cand) || cand.indexOf("@") !== -1) return false;
+  /* Lead-ins that run long but still open a section or a list. */
+  if(/(looking for|asked to|hiring range|acceptable forms)/i.test(cand)) return true;
+  if(words.length > 7) return false;
+  /* A sentence that happens to contain a colon, such as a benefits
+     sentence in an intro paragraph, stays prose. */
+  if(/^(we|you|i)\s+(are|will|pride|offer|provide|believe|value)\b/i.test(cand)) return false;
+  if(HEADING_KEYWORD.test(cand)) return true;
+  return words.length <= 4 && !/\b(is|are|was|were|will|has|have)\b/i.test(cand);
+}
 function splitSections(text){
   var sections = [], re = /(^|\n|\.\s+)([A-Z][^.:;\n]{2,58}?):\s+/g, m, lastEnd = 0, pending = null;
   function pushBody(endIdx, dot){
@@ -2590,10 +2622,7 @@ function splitSections(text){
   }
   while((m = re.exec(text)) !== null){
     var cand = m[2].trim();
-    var words = cand.split(/\s+/);
-    if(cand.length > 60 || words.length > 11) continue;
-    if(cand.indexOf("@") !== -1 || cand.indexOf("/") !== -1 && cand.indexOf(" / ") === -1 && words.length > 4) continue;
-    if(!/[A-Za-z]/.test(cand)) continue;
+    if(!isHeadingCandidate(cand)) continue;
     pushBody(m.index, m[1].indexOf(".") !== -1);
     pending = cand;
     lastEnd = re.lastIndex;
@@ -2603,7 +2632,7 @@ function splitSections(text){
   return sections;
 }
 
-var LIST_HEADING = /(responsibilit|qualification|requirement|what you|looking for|duties|expect|asked to|in this position|discipline|skills|what we offer)/i;
+var LIST_HEADING = /(responsibilit|qualification|requirement|what you|looking for|duties|functions|what to expect|expected to|asked to|in this position|in this role|discipline|skills|what we offer|benefits|highlights|leadership|management)/i;
 
 function parasHTML(sentences){
   var h = "", buf = [], i, s;
@@ -2612,7 +2641,7 @@ function parasHTML(sentences){
     s = sentences[i];
     buf.push(s);
     var joined = buf.join(" ").length;
-    if(buf.length >= 3 || joined > 430) flush();
+    if(buf.length >= 2 || joined > 380) flush();
   }
   flush();
   return h;
@@ -2686,50 +2715,136 @@ function bodyHTML(heading, body){
     }
   }
   // Sentence list under a list style heading
-  if(heading && LIST_HEADING.test(heading) && sentences.length >= 3){
+  if(heading && LIST_HEADING.test(heading) && sentences.length >= 2){
     return listHTML(sentences.map(cleanItem), false);
   }
   return parasHTML(sentences);
 }
 
-function formatDescription(raw){
-  var text = String(raw).replace(/\r\n?/g, "\n").trim();
-  if(!text) return "";
-  // Line structured text: bullet lines and heading lines pass through the
-  // same section renderer by rebuilding blocks.
-  var blocks = [];
-  if(text.indexOf("\n") !== -1){
-    var lines = text.split(/\n+/), buf = [];
-    function flushBuf(){ if(buf.length){ blocks.push({type:"prose", text: buf.join(" ")}); buf = []; } }
-    lines.forEach(function(line){
-      var t = line.trim(); if(!t) return;
-      var bm = t.match(/^[•\-*·]\s+(.*)$/);
-      if(bm){ flushBuf(); blocks.push({type:"item", text: bm[1]}); }
-      else if(/^[^.:;]{3,60}:$/.test(t)){ flushBuf(); blocks.push({type:"heading", text: t.replace(/:$/, "")}); }
-      else buf.push(t);
-    });
-    flushBuf();
-  } else {
-    blocks.push({type:"prose", text: text});
-  }
-  var h = "", itemRun = [];
-  function flushItems(){ if(itemRun.length){ h += listHTML(itemRun.map(cleanItem), false); itemRun = []; } }
-  blocks.forEach(function(b){
-    if(b.type === "item"){ itemRun.push(b.text); return; }
-    flushItems();
-    if(b.type === "heading"){
-      h += '<h4 class="desc-head">' + esc(b.text) + "</h4>";
+function renderDescHeading(heading){
+  var leadIn = /(^|\s)(to|will)$/i.test(heading.trim());
+  if(leadIn) return '<p class="desc-lead"><b>' + esc(heading) + ":</b></p>";
+  return '<h4 class="desc-head">' + esc(heading) + "</h4>";
+}
+/* Run-on prose, one long block with no line breaks. Clear heading
+   words open sections even where the posting left the colon off or
+   set the heading in capitals. Nothing else is split on a guess. */
+function proseHTML(text){
+  text = text.replace(/(^|\.\s+)(RESPONSIBILITIES|QUALIFICATIONS|REQUIREMENTS|DUTIES|ESSENTIAL FUNCTIONS|MINIMUM QUALIFICATIONS|PREFERRED QUALIFICATIONS|BENEFITS|COMPENSATION)(?=\s+[A-Z])/g, "$1$2: ");
+  text = text.replace(/(^|\.\s+)(Responsibilities|Qualifications|Requirements|Duties|Essential Functions|Minimum Qualifications|Preferred Qualifications|What You Will Do)(?=\s+[A-Z])/g, "$1$2: ");
+  var h = "";
+  splitSections(text).forEach(function(sec){
+    /* A short label with a short value, Location and the like,
+       reads as one lead line rather than a heading over a fragment. */
+    if(sec.heading && /^(department|location|position|status|schedule|shift|hours|pay range|salary range|salary|travel|work arrangement|onsite|remote|hybrid)$/i.test(sec.heading.trim())
+       && sec.body && sec.body.length <= 90 && splitSentences(sec.body).length <= 1){
+      h += '<p class="desc-lead"><b>' + esc(sec.heading) + ":</b> " + esc(sec.body) + "</p>";
       return;
     }
-    splitSections(b.text).forEach(function(sec){
-      if(sec.heading){
-        var leadIn = /(^|\s)(to|will)$/i.test(sec.heading.trim());
-        if(leadIn) h += '<p class="desc-lead"><b>' + esc(sec.heading) + ":</b></p>";
-        else h += '<h4 class="desc-head">' + esc(sec.heading) + "</h4>";
-      }
-      h += bodyHTML(sec.heading, sec.body);
-    });
+    if(sec.heading) h += renderDescHeading(sec.heading);
+    h += bodyHTML(sec.heading, sec.body);
   });
+  return h;
+}
+/* A line that is a section heading on its own: a short colon line,
+   a capitals line, a known section phrase, or a short title case
+   line standing over longer text. Short label lines, Department or
+   Status and the like, carry their value on the next line and are
+   marked so the two can render as one lead line. */
+var KNOWN_HEADING_LINE = /^(about( the| us| our)?( [a-z][a-z'’&-]*){0,4}|job summary|position summary|general summary|summary|overview|the role|your role|responsibilities|key responsibilities|major responsibilities|essential (functions|duties|responsibilities)|duties|qualifications|basic qualifications|preferred qualifications|minimum qualifications|requirements|minimum requirements|preferred requirements|education( and experience)?|experience|skills( and abilities)?|knowledge[ ,a-z&]*|benefits([ /a-z]*)?|compensation([ /a-z]*)?|pay range|salary range|what you('| wi)ll do|what we('| a)re looking for|what you('| wi)ll bring|position highlights|highlights|physical requirements[ a-z]*|work environment|working conditions|how to apply|equal opportunity[ a-z]*|pre-employment screening|department|location|position|status|schedule|shift|hours)$/i;
+function headingLine(line, next){
+  if(line.length > 75) return null;
+  var words = line.split(/\s+/);
+  if(words.length > 11) return null;
+  if(/:$/.test(line)){
+    var core = line.replace(/:$/, "").trim();
+    if(core.length >= 2 && !/[.!?;]/.test(core)){
+      var section = /(responsibilit|qualification|requirement|duties|functions|what you|summary|overview|highlights)/i.test(core);
+      return { text: core, label: !section && words.length <= 5 };
+    }
+    return null;
+  }
+  if(/[.!?;,]$/.test(line)) return null;
+  if(line.length >= 3 && /[A-Z]/.test(line) && line === line.toUpperCase() && !/\d/.test(line)){
+    return { text: line, label: false };
+  }
+  if(KNOWN_HEADING_LINE.test(line)){
+    return { text: line, label: /^(department|location|position|status|schedule|shift|hours|pay range|salary range)$/i.test(line) };
+  }
+  if(words.length >= 2 && words.length <= 7 && !/\d/.test(line) && next && next.length > line.length){
+    var titleCase = words.every(function(w){
+      return /^[A-Z][A-Za-z'’&-]*$/.test(w) || /^(and|of|the|for|&|\/)$/i.test(w);
+    });
+    if(titleCase) return { text: line, label: false };
+  }
+  return null;
+}
+function formatDescription(raw){
+  var text = String(raw).replace(/ /g, " ").replace(/\r\n?/g, "\n").replace(/\*\*/g, "").trim();
+  if(!text) return "";
+  /* Bullets buried inside a run-on block become their own lines. */
+  var bulletCount = (text.match(/[•▪◦●‣]/g) || []).length;
+  if(bulletCount >= 2 || /:\s*[•▪◦●‣]/.test(text)){
+    text = text.replace(/\s*[•▪◦●‣]\s+/g, "\n• ");
+  }
+  var lines = text.split("\n").map(function(l){
+    return l.replace(/[ \t]+/g, " ").trim();
+  }).filter(Boolean);
+  if(lines.length < 3) return proseHTML(lines.join(" "));
+  /* Line structured text keeps its structure. Heading lines open
+     sections, lines under a responsibilities or qualifications
+     style heading are its list items, bullet and numbered lines
+     are lists, and every other line is its own paragraph run
+     through the prose renderer for any headings inside it. */
+  var h = "", itemRun = [], orderedRun = [], listContext = false, pendingList = false;
+  function flushItems(){
+    if(itemRun.length){ h += listHTML(itemRun.map(cleanItem), false); itemRun = []; }
+    if(orderedRun.length){ h += listHTML(orderedRun.map(cleanItem), true); orderedRun = []; }
+  }
+  for(var i = 0; i < lines.length; i++){
+    var line = lines[i], next = lines[i+1] || "";
+    var bm = line.match(/^[•·▪◦●‣\-*–—]\s+(.+)$/);
+    if(bm && /[A-Za-z]/.test(bm[1].charAt(0))){ itemRun.push(bm[1]); continue; }
+    var nm = line.match(/^\d{1,2}[.)]\s+(.+)$/);
+    if(nm){ orderedRun.push(nm[1]); continue; }
+    var head = headingLine(line, next);
+    if(head){
+      flushItems();
+      var nextHead = next ? headingLine(next, lines[i+2] || "") : null;
+      if(head.label && next && next.length <= 70 && !nextHead
+         && !/^[•·▪◦●‣\-*–—]\s+/.test(next) && !/^\d{1,2}[.)]\s+/.test(next)){
+        h += '<p class="desc-lead"><b>' + esc(head.text) + ":</b> " + esc(next) + "</p>";
+        i++;
+        listContext = false; pendingList = false;
+        continue;
+      }
+      h += renderDescHeading(head.text);
+      listContext = LIST_HEADING.test(head.text);
+      pendingList = false;
+      continue;
+    }
+    if(pendingList && line.length > 50){ itemRun.push(line); continue; }
+    pendingList = false;
+    if(listContext){
+      /* A long responsibility line is still a list item. Only a
+         full prose paragraph, or the equal opportunity and pay
+         boilerplate that follows a list, leaves the list. */
+      if((line.length > 520 && splitSentences(line).length >= 3)
+         || /equal opportunity|have a disability|base salary range|final compensation/i.test(line)){
+        flushItems();
+        listContext = false;
+        h += proseHTML(line);
+      } else {
+        itemRun.push(line);
+      }
+      continue;
+    }
+    flushItems();
+    h += proseHTML(line);
+    /* An intro line ending in a colon, projects including and the
+       like, puts the lines after it into a list. */
+    if(/:\s*$/.test(line) && line.length > 60) pendingList = true;
+  }
   flushItems();
   return h;
 }
@@ -2744,7 +2859,7 @@ function renderJobDetail(){
   var h = '<div class="detail-card">';
   h += '<p class="detail-kicker">Job details</p><h2 class="detail-title">'+esc(j.title)+'</h2>';
   h += '<div class="detail-firm"><button type="button" class="firm-link firm-link-lg" data-open-company="'+esc(j.firm)+'" aria-label="View the company page for '+esc(j.firm)+'">'+esc(j.firm)+'</button></div>';
-  h += '<div class="detail-badges"><span class="badge level">'+esc(j.level)+'</span><span class="badge">'+esc(j.industry)+'</span><span class="badge">'+esc(j.areaGroup)+'</span></div>';
+  h += '<div class="detail-badges"><span class="badge level">'+esc(levelBadgeText(j))+'</span><span class="badge">'+esc(j.industry)+'</span><span class="badge">'+esc(j.areaGroup)+'</span></div>';
   var detailSaved = saved.has(j.id);
   h += '<button type="button" class="detail-save" data-save="'+j.id+'" data-save-label="1" aria-pressed="'+detailSaved+'">'+(detailSaved ? "Saved on this device" : "Save this job")+'</button>';
   h += '<dl class="detail-rows">'
@@ -2753,6 +2868,7 @@ function renderJobDetail(){
     + '<div><dt>Work type</dt><dd>'+esc(j.workType)+'</dd></div>'
     + '<div><dt>Field</dt><dd>'+esc(j.field)+'</dd></div>'
     + '<div><dt>Work setting</dt><dd>'+esc(j.setting==="Not stated" ? "Not stated" : j.setting)+'</dd></div>'
+    + '<div><dt>Job level</dt><dd>'+esc(j.jobLevel || "")+'</dd></div>'
     + '<div><dt>Experience</dt><dd>'+esc(j.experience ? j.experience : "Not stated")+'</dd></div>'
     + '<div><dt>License</dt><dd>'+esc(j.license ? j.license : "Not stated")+'</dd></div>'
     + '<div><dt>Pay</dt><dd>'+payHTML(j)+'</dd></div>'
@@ -3080,6 +3196,12 @@ function setupFilters(){
   buildChips("branch", "chip-branch", "lbl-branch",
     optsFor(["Architecture","Chemical and Process","Civil","Electrical","Environmental","Industrial","Manufacturing","Mechanical","Other Engineering","Surveying"],
       function(j){ return j.branch; }));
+  /* Job level sits right under the branch chips, in career order,
+     all five levels always shown. Every job has a figured level,
+     so the five counts add up to the whole board. */
+  var levelCounts = countsBy(jobs, function(j){ return j.jobLevel; });
+  buildMS("level", "ms-jobLevel", "lbl-joblevel", "All job levels",
+    JOB_LEVELS.map(function(k){ return {v:k, t:k, c:levelCounts[k] || 0}; }), false);
   buildMS("industry", "ms-industry", "lbl-industry", "All industries",
     optsFor(["Buildings","Energy and Utilities","Land Development","Manufacturing Plants","Public Works","Transportation","Water and Wastewater"],
       function(j){ return j.industry; }), false);
@@ -3163,7 +3285,7 @@ function applyQuick(kind){
   if(!wasActive){
     state.quick = kind;
     if(kind==="chicagoland"){ /* the flag itself is the filter: filteredJobs checks areaGroup for it */ }
-    else if(kind==="intern") state.sel.level.add("Intern / Graduate");
+    else if(kind==="intern") state.sel.level.add("Intern");
     else if(kind==="entry") state.ranges.exp = {lo:0, hi:2};
     else if(kind==="pay") state.pay=true;
     else if(kind==="direct") state.direct=true;
@@ -3257,6 +3379,7 @@ function applySavedSearch(item){
   updateCurrentHistScroll();
   Object.keys(state.sel).forEach(function(k){
     var vals = (st.sel && Array.isArray(st.sel[k])) ? st.sel[k] : [];
+    if(k==="level") vals = vals.map(function(v){ return v==="Intern / Graduate" ? "Intern" : v; });
     if(MS[k] && MS[k].options){
       var known = {};
       MS[k].options.forEach(function(o){ known[o.v] = 1; });
@@ -3546,6 +3669,115 @@ function jobHashId(j, used){
   used[h] = 1;
   return h;
 }
+/* Job level, figured for every job on the board, never left blank.
+   Clear title signals win first: Intern and Executive, then Senior
+   (senior, lead, principal, or manager title), then Entry level
+   titles. Otherwise the minimum years decide. Entry level is 0 to
+   2 years, Mid level 3 to 5, Senior 6 plus. Survey crew and party
+   chiefs are field leads, not executives, so chief alone does not
+   make them Executive.
+   Where a posting states no minimum years, the level is figured
+   from the evidence the posting does carry, strongest first: years
+   named in its experience text or description, a leadership or
+   resident engineer title, a PE, SE, or surveyor license required,
+   the grade in the title (Engineer I is Entry, II and III are Mid,
+   IV and up are Senior), entry level or recent graduate language,
+   junior and technician titles, and finally its pay range against
+   the board's own bands. A plain professional title with nothing
+   junior or senior about it sits at Mid level, which is where
+   those roles land when they do state years. */
+var JOB_LEVELS = ["Intern","Entry level","Mid level","Senior","Executive"];
+function levelBand(years){
+  if(years<=2) return "Entry level";
+  if(years<=5) return "Mid level";
+  return "Senior";
+}
+/* Years named in a posting's experience text, as a minimum. Ranges
+   count from their low end, the same way stated minimums do. */
+function yearsInExperienceText(s){
+  s = String(s || "").toLowerCase();
+  /* A multi-level posting can name what a higher level adds. That
+     is not this job's minimum, so drop those clauses first. */
+  s = s.replace(/\b(senior|principal)[^.]{0,40}\badds\b[^.]*/g, "");
+  var m = s.match(/\b(\d+)\s*(?:-|to)\s*\d+\s*(?:years?|yrs?)\b/);
+  if(m) return parseInt(m[1], 10);
+  m = s.match(/\b(?:greater|more) than\s+(\d+)\s*(?:years?|yrs?)\b/);
+  if(m) return parseInt(m[1], 10) + 1;
+  m = s.match(/\b(\d+)\s*(?:\+|or more|plus)\s*(?:years?|yrs?)\b/);
+  if(m) return parseInt(m[1], 10);
+  m = s.match(/\b(?:minimum|min\.?|at least)\s+(?:of\s+)?(\d+)\s*(?:years?|yrs?)\b/);
+  if(m) return parseInt(m[1], 10);
+  m = s.match(/\b(\d+)\s*(?:years?|yrs?)\b[^.]{0,50}\b(experience|preferred|required|minimum)\b/);
+  if(m) return parseInt(m[1], 10);
+  m = s.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen)\s+(?:or more\s+)?(?:years?|yrs?)\b/);
+  if(m) return {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15}[m[1]];
+  m = s.match(/\b(\d+)\s*months?\s+(?:of experience|with|in)\b/);
+  if(m) return parseInt(m[1], 10) / 12;
+  return null;
+}
+/* Years named in a description, only where the wording ties them
+   to experience the posting asks for. */
+function yearsInDescription(s){
+  s = String(s || "");
+  var pats = [
+    /(?:minimum|min\.?|at least)\s+(?:of\s+)?(\d+)\s*(?:\+|or more)?\s*years?/i,
+    /(\d+)\s*(?:\+|or more)\s*years?\s+(?:of\s+)?(?:relevant\s+|professional\s+|engineering\s+|related\s+)?experience/i,
+    /(\d+)\s*-\s*\d+\s*years?\s+(?:of\s+)?(?:relevant\s+|professional\s+)?experience/i
+  ];
+  for(var i=0;i<pats.length;i++){
+    var m = s.match(pats[i]);
+    if(m) return parseInt(m[1], 10);
+  }
+  return null;
+}
+function deriveJobLevel(j){
+  var t = String(j.title || "").toLowerCase();
+  if(/\bintern(ship)?\b|\bco-?op\b/.test(t)) return "Intern";
+  if(/\bdirector\b|\bvp\b|\bvice president\b|\bexecutive\b/.test(t)) return "Executive";
+  if(/\bchief\b/.test(t) && !/\b(crew|party) chief\b/.test(t)) return "Executive";
+  if(/\bsenior\b|\bsr\.?\b|\blead\b|\bprincipal\b|\bmanager\b/.test(t)) return "Senior";
+  if(/\bentry\b|\bjunior\b|\bjr\.?\b|\bassociate\b|\btrainee\b/.test(t)) return "Entry level";
+  if(j.minYears!=null) return levelBand(j.minYears);
+  /* No years stated. Figure it from the posting itself. */
+  var exp = String(j.experience || ""), lic = String(j.license || "").toLowerCase();
+  var years = yearsInExperienceText(exp);
+  if(years!=null) return levelBand(years);
+  years = yearsInDescription(j.description);
+  if(years!=null) return levelBand(years);
+  if(/\bassistant supervisor\b/.test(t)) return "Mid level";
+  if(/\b(supervisor|superintendent|practice leader|team leader|foreman|crew chief|party chief|supervising|mgr)\b/.test(t)) return "Senior";
+  if(/\bresident engineer\b/.test(t) && t.indexOf("assistant") === -1) return "Senior";
+  /* A license the posting requires, PE, SE, or surveyor, is senior
+     work. An EIT as an alternative, or a PE named as not required,
+     does not count. */
+  var licReq = lic.replace(/\b(pe|p\.e\.|se|s\.e\.)\s+not required/g, "");
+  if(!/\b(eit|engineer[- ]in[- ]training)\s+or\s+(pe|p\.e\.)\b/.test(licReq)
+     && (/\b(pe|p\.e\.|se|s\.e\.|professional engineer|licensed professional|professional surveyor license|professional land surveyor)\b[^.]{0,50}\brequired\b/.test(licReq)
+         || /\blicensed\b[^.]{0,40}\(required\)/.test(licReq))) return "Senior";
+  var grade = t.match(/\b(iv|iii|ii|i|v)\b(?=\s*(?:[-–,(/]|$))/);
+  if(grade){
+    if(grade[1]==="i") return "Entry level";
+    if(grade[1]==="iv" || grade[1]==="v") return "Senior";
+    return "Mid level";
+  }
+  grade = t.match(/\b(engineer|technician|designer|specialist|inspector)\s+([1-5])\b/);
+  if(grade){
+    var gn = parseInt(grade[2], 10);
+    if(gn<=1) return "Entry level";
+    if(gn>=4) return "Senior";
+    return "Mid level";
+  }
+  if(/\b(entry[- ]level|recent graduate|recent grad|new graduate|early career|any experience level|no experience required)\b/.test(exp.toLowerCase())) return "Entry level";
+  if(/\b(lead engineer|lead structural|complete competence|supervises|experienced)\b/.test(exp.toLowerCase())) return "Senior";
+  if(/\b(assistant|eit|engineer[- ]in[- ]training|graduate engineer|apprentice)\b/.test(t)) return "Entry level";
+  if(/\b(technician|drafter|modeler|aide)\b/.test(t) || /\b(plant|assistant) operator\b/.test(t)){
+    return (j.payMaxAnnual!=null && j.payMaxAnnual>=100000) ? "Mid level" : "Entry level";
+  }
+  if(j.payMaxAnnual!=null && j.payMaxAnnual>=150000) return "Senior";
+  if(/\b(job captain|project architect\w*|architect\w*)\b/.test(t)) return "Mid level";
+  if(j.payMaxAnnual!=null && j.payMaxAnnual<=82000) return "Entry level";
+  return "Mid level";
+}
 function initWithData(d){
   DATA = d;
   var firmBand = {};
@@ -3555,6 +3787,7 @@ function initWithData(d){
     if(!j.sizeBand) j.sizeBand = firmBand[j.firm] || "Unknown";
     if(j.cityNorm) j.city = j.cityNorm;
     if(j.levelNorm) j.level = j.levelNorm;
+    j.jobLevel = deriveJobLevel(j);
     if(j.settingNorm) j.setting = j.settingNorm;
     if(j.fieldNorm) j.field = j.fieldNorm;
     if(j.datePosted && !j.posted) j.posted = j.datePosted;
@@ -3562,7 +3795,7 @@ function initWithData(d){
     if(!j.freshTs) j.freshTs = freshnessTs(j.freshness) || j.posted || "";
     if(j.id == null) j.id = jobHashId(j, usedIds); else usedIds[j.id] = 1;
     firmJobCount[j.firm] = (firmJobCount[j.firm] || 0) + 1;
-    j._hay = (j.title+" "+j.firm+" "+j.location+" "+j.city+" "+j.branch+" "+j.industry+" "+j.workType+" "+j.field+" "+j.experience+" "+j.level).toLowerCase();
+    j._hay = (j.title+" "+j.firm+" "+j.location+" "+j.city+" "+j.branch+" "+j.industry+" "+j.workType+" "+j.field+" "+j.experience+" "+j.level+" "+(j.jobLevel || "")).toLowerCase();
   });
   /* Open-role counts come from the jobs themselves, and a firm with
      no jobs on the board never shows as an empty company card. */
