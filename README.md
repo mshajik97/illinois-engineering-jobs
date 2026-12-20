@@ -244,3 +244,11 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - Branch ready totals: Civil 960, Mechanical 225, Electrical 198, Manufacturing 95, Architecture 84, Environmental 54, Other Engineering 49, Chemical and Process 48, Industrial 42, Surveying 33.
 - Industry ready totals: Transportation 661, Buildings 447, Manufacturing Plants 312, Energy and Utilities 148, Water and Wastewater 90, Land Development 70, Public Works 60.
 - Status: live Dec 20, 2026. Shared copy rebuilt, LibreOffice round-tripped, replaced in Drive keeping the same file and link. Site data and count strings pushed to gh-pages, then main.
+
+## 2026-12-20, job level filter and description formatting, live Dec 20, 2026
+
+- Added a Job level filter dropdown, multi-select with fluid counts like Industry and Work Type. Levels: Intern 147, Entry level 450 (0 to 2 years), Mid level 492 (3 to 5 years), Senior 649 (6 plus years or senior, lead, principal, or manager title), Executive 50 (director, VP, or chief title). Every one of the 1,788 jobs has a level figured from title, experience, responsibilities, license, and pay. No level-not-stated group and no always-included behavior, narrowing shows only the levels picked.
+- Job descriptions now render with proper paragraphs, section headings, and clean bullet or numbered lists for responsibilities and qualifications, wording preserved.
+- Fixed annual pay parsing where posting text mixed hourly, monthly, and annual figures. Seven jobs corrected, including City of Bloomington, Illinois Department of Natural Resources, two IDOT monthly ranges, two ERM roles, and one IMEG role.
+- Board opens on Home normally. Counts unchanged, 1,788 jobs and 660 companies, data updated Dec 20, 2026.
+- Status: live Dec 20, 2026. Site files pushed to gh-pages, then main.
