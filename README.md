@@ -32,6 +32,12 @@ Tagline: A hand-kept job board for Illinois
 
 ## Change log
 
+### Sorting arrows update, Dec 20, 2026, live
+
+- Small single arrow sort toggles inside filter dropdowns, Name and Count, tap flips ascending and descending.
+- Same single arrow sorting on Companies page, Name, Open roles, and Projects and work, and in Jobs sort.
+- Board opens on Home normally. 1,788 jobs and 660 companies, data updated Dec 20, 2026.
+
 ### Expansion update, Dec 20, 2026, live
 
 - Two more companies rounds added after Mohammed chose more companies first, then approved pushing live. Board now 1,788 jobs, 660 companies, all linked, data updated Dec 20, 2026.
