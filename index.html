@@ -239,10 +239,23 @@ a{color:var(--accent)}
 @media (max-width:520px){.maker-note{flex-direction:column}}
 
 /* ---------- Companies ---------- */
-.comp-tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
-.comp-tools input{flex:1;min-width:220px;font:inherit;font-size:.95rem;padding:.42rem .75rem;min-height:2.3rem;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink)}
-.comp-tools select{font:inherit;font-size:.95rem;padding:.42rem .7rem;min-height:2.3rem;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink)}
-@media (max-width:620px){.comp-tools{flex-direction:column}.comp-tools input,.comp-tools select{width:100%}}
+.comp-tools{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.comp-tools input{width:100%;font:inherit;font-size:.95rem;padding:.42rem .75rem;min-height:2.3rem;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink)}
+/* Single-arrow sort toggles: one small arrow per sort key, tap flips
+   ascending and descending, the arrow shows the current direction.
+   Used inside every filter dropdown header, above the branch chips,
+   on the Companies page, and in the Jobs sort list. */
+.arrow-sort-btn{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);border-radius:999px;padding:.22rem .65rem;font-size:.82rem;font-weight:700;min-height:2.1rem;line-height:1.2}
+.arrow-sort-btn .as-arrow{font-size:.8rem;line-height:1}
+.arrow-sort-btn:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+.arrow-sort-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ms-sorthead{display:flex;align-items:center;gap:.4rem;padding:.1rem .05rem .45rem;border-bottom:1px solid var(--line);margin-bottom:.35rem}
+.ms-sorthead .arrow-sort-btn[data-ms-sort="count"]{margin-left:auto}
+.chip-sorthead{display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem}
+.chip-sorthead .arrow-sort-btn[data-ms-sort="count"]{margin-left:auto}
+.comp-sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.comp-sortbar .arrow-sort-btn{min-height:2.5rem;padding:.4rem .85rem;font-size:.9rem}
+.comp-sort-label{font-size:.84rem;font-weight:700;color:var(--muted)}
 .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
 @media (max-width:960px){.comp-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.comp-grid{grid-template-columns:1fr}}
@@ -539,15 +552,17 @@ button:active,.apply-btn:active,.cta-primary:active,.cta-secondary:active,.comp-
 .fp-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1rem}
 .fp-sec-label{display:flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
 .sort-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.sort-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .55rem .5rem .85rem;background:var(--surface)}
+.sort-row{display:flex;align-items:center;background:var(--surface)}
 .sort-row+.sort-row{border-top:1px solid var(--line)}
 .sort-row.is-active{background:var(--accent-soft)}
+.sort-toggle{display:flex;align-items:center;gap:.6rem;width:100%;border:0;background:transparent;color:var(--ink);padding:.45rem .7rem .45rem .85rem;text-align:left;min-height:2.9rem}
+.sort-toggle:hover{background:var(--surface2)}
+.sort-row.is-active .sort-toggle:hover{background:var(--accent-soft)}
 .sort-name{flex:1;font-weight:600;font-size:.97rem}
-.sort-arrows{display:flex;gap:.35rem;flex:none}
-.sort-arrow{width:2.6rem;height:2.6rem;min-height:2.6rem;border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;display:grid;place-items:center;color:var(--muted);padding:0}
-.sort-arrow svg{width:17px;height:17px}
-.sort-arrow:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
-.sort-arrow[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sort-dir{color:var(--muted);font-size:.84rem;font-weight:600;white-space:nowrap}
+.sort-row.is-active .sort-dir{color:var(--accent-deep)}
+.sort-arrow-ic{flex:none;width:1.7rem;height:1.7rem;border:1px solid var(--line-strong);border-radius:999px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;line-height:1;background:var(--surface)}
+.sort-row.is-active .sort-arrow-ic{background:var(--accent);border-color:var(--accent);color:#fff}
 .fp-foot{flex:none;border-top:1px solid var(--line-strong);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px));background:var(--surface)}
 .fp-apply{width:100%;background:var(--accent);color:#fff;border:0;border-radius:7px;padding:.75rem 1rem;font-weight:700;font-size:1rem;min-height:3.1rem}
 .fp-apply:hover{background:var(--accent-deep)}
@@ -824,11 +839,12 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
     </div>
     <div class="comp-tools">
       <input id="compSearch" type="search" placeholder="Search firms…" aria-label="Search companies" autocomplete="off" />
-      <select id="compSort" aria-label="Sort companies">
-        <option value="projects">Most projects and work</option>
-        <option value="roles">Most open roles</option>
-        <option value="az">Name A–Z</option>
-      </select>
+      <div class="comp-sortbar" role="group" aria-label="Sort companies">
+        <span class="comp-sort-label" aria-hidden="true">Sort</span>
+        <button type="button" class="arrow-sort-btn" data-comp-sort="name" aria-pressed="false">Name <span class="as-arrow" aria-hidden="true">↑</span></button>
+        <button type="button" class="arrow-sort-btn" data-comp-sort="roles" aria-pressed="false">Open roles <span class="as-arrow" aria-hidden="true">↓</span></button>
+        <button type="button" class="arrow-sort-btn" data-comp-sort="projects" aria-pressed="true">Projects &amp; work <span class="as-arrow" aria-hidden="true">↓</span></button>
+      </div>
     </div>
     <div class="comp-grid" id="compGrid"></div>
     <div class="empty" id="compEmpty" hidden><h3>No firms match</h3><p>Try a shorter search term.</p><button type="button" class="cta-secondary" id="compClearSearch">Clear search</button></div>
@@ -1192,46 +1208,22 @@ input[type="range"].range-input:active::-webkit-slider-thumb{cursor:grabbing;bac
           <span class="fp-sec-label" id="lbl-sort">Sort by</span>
           <div class="sort-list" role="group" aria-labelledby="lbl-sort">
             <div class="sort-row" data-sort-row="fresh">
-              <span class="sort-name">Date checked</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="freshasc" aria-pressed="false" aria-label="Sort by date checked, oldest first" title="Oldest checked first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="fresh" aria-pressed="false" aria-label="Sort by date checked, newest first" title="Newest checked first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="fresh" aria-pressed="false"><span class="sort-name">Date checked</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
             <div class="sort-row" data-sort-row="posted">
-              <span class="sort-name">Date posted</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="postedasc" aria-pressed="false" aria-label="Sort by date posted, oldest first" title="Oldest posted first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="posted" aria-pressed="false" aria-label="Sort by date posted, newest first" title="Newest posted first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="posted" aria-pressed="false"><span class="sort-name">Date posted</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
             <div class="sort-row" data-sort-row="pay">
-              <span class="sort-name">Pay</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="payasc" aria-pressed="false" aria-label="Sort by pay, lowest first" title="Lowest pay first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="paydesc" aria-pressed="false" aria-label="Sort by pay, highest first" title="Highest pay first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="pay" aria-pressed="false"><span class="sort-name">Pay</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
             <div class="sort-row" data-sort-row="exp">
-              <span class="sort-name">Experience needed</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="expasc" aria-pressed="false" aria-label="Sort by experience needed, least first" title="Least experience first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="expdesc" aria-pressed="false" aria-label="Sort by experience needed, most first" title="Most experience first"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="exp" aria-pressed="false"><span class="sort-name">Experience needed</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
             <div class="sort-row" data-sort-row="firm">
-              <span class="sort-name">Firm name</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="firm" aria-pressed="false" aria-label="Sort by firm name, A to Z" title="Firm name A to Z"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="firmdesc" aria-pressed="false" aria-label="Sort by firm name, Z to A" title="Firm name Z to A"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="firm" aria-pressed="false"><span class="sort-name">Firm name</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
             <div class="sort-row" data-sort-row="title">
-              <span class="sort-name">Job title</span>
-              <span class="sort-arrows">
-                <button type="button" class="sort-arrow" data-sort-value="title" aria-pressed="false" aria-label="Sort by job title, A to Z" title="Job title A to Z"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-                <button type="button" class="sort-arrow" data-sort-value="titledesc" aria-pressed="false" aria-label="Sort by job title, Z to A" title="Job title Z to A"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-              </span>
+              <button type="button" class="sort-toggle" data-sort-key="title" aria-pressed="false"><span class="sort-name">Job title</span><span class="sort-dir"></span><span class="sort-arrow-ic" aria-hidden="true">↓</span></button>
             </div>
           </div>
         </div>
@@ -1468,6 +1460,100 @@ var ICON_BM = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 /* ---------- multi-select widget ---------- */
 var MS = {}; /* key -> {options, container, btn, panel, list, search} */
 var RANGE_DD = {}; /* key -> {btn, panel} for the slider dropdowns */
+
+/* ---------- single-arrow sorting inside dropdowns ----------
+   Every filter dropdown carries a small header inside its own panel:
+   a Name toggle on the left and a Count toggle on the right, each
+   with one small arrow. Tapping the active toggle flips ascending
+   and descending and the arrow flips with it; tapping the other
+   toggle sorts by that key in the direction its arrow shows. The
+   branch chips get the same header above the chip row. Defaults are
+   exactly the orders the board already opened with: name A to Z for
+   company, industry, work type, and branch; busiest first for
+   location; career order for job level and the standing order for
+   work setting, where neither toggle starts pressed. */
+var MS_SORT_NOUNS = { branch:"branches", level:"job levels", firm:"companies", industry:"industries", workType:"work types", location:"places", setting:"work settings" };
+function defaultMSSort(key){
+  if(key==="location") return {key:"count", dir:"desc"};
+  if(key==="level" || key==="setting") return {key:null, dir:"asc"};
+  return {key:"name", dir:"asc"};
+}
+function sortHeadHTML(key, cls){
+  return '<div class="'+cls+'" role="group" aria-label="Sort '+(MS_SORT_NOUNS[key] || "options")+'">'
+    + '<button type="button" class="arrow-sort-btn" data-ms-sort="name" aria-pressed="false">Name <span class="as-arrow" aria-hidden="true">↑</span></button>'
+    + '<button type="button" class="arrow-sort-btn" data-ms-sort="count" aria-pressed="false">Count <span class="as-arrow" aria-hidden="true">↓</span></button>'
+    + '</div>';
+}
+function initMSSort(ms){
+  var d = defaultMSSort(ms.key);
+  ms.sortKey = d.key;
+  ms.sortDir = d.dir;
+  ms.sortDirs = { name:"asc", count:"desc" };
+  if(d.key) ms.sortDirs[d.key] = d.dir;
+}
+function syncSortHead(ms){
+  if(!ms.sortHead) return;
+  var noun = MS_SORT_NOUNS[ms.key] || "options";
+  ms.sortHead.querySelectorAll("[data-ms-sort]").forEach(function(btn){
+    var which = btn.getAttribute("data-ms-sort");
+    var active = ms.sortKey === which;
+    var dir = active ? ms.sortDir : ms.sortDirs[which];
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    var arrow = btn.querySelector(".as-arrow");
+    if(arrow) arrow.textContent = dir === "asc" ? "↑" : "↓";
+    var what = which === "name"
+      ? ("by name, " + (dir === "asc" ? "A to Z" : "Z to A"))
+      : ("by count, " + (dir === "asc" ? "lowest first" : "highest first"));
+    var flip = which === "name"
+      ? (dir === "asc" ? "Z to A" : "A to Z")
+      : (dir === "asc" ? "highest first" : "lowest first");
+    btn.setAttribute("aria-label", (active ? "Sorted " : "Sort ") + noun + " " + what + (active ? ". Tap to reverse to " + flip + "." : "."));
+    btn.title = (which === "name" ? "Name " : "Count ") + (which === "name" ? (dir === "asc" ? "A–Z" : "Z–A") : (dir === "asc" ? "low to high" : "high to low"));
+  });
+}
+function msOptCompare(ms, fluidCount){
+  return function(a, b){
+    if(ms.sortKey === "count"){
+      var d = fluidCount(a) - fluidCount(b);
+      if(d) return ms.sortDir === "asc" ? d : -d;
+      return a.t.localeCompare(b.t, undefined, {sensitivity:"base"}) || a.t.localeCompare(b.t);
+    }
+    var n = a.t.localeCompare(b.t, undefined, {sensitivity:"base"}) || a.t.localeCompare(b.t);
+    return ms.sortDir === "desc" ? -n : n;
+  };
+}
+function sortChipButtons(ms){
+  if(!ms.chipRow) return;
+  var byVal = {};
+  ms.options.forEach(function(o){ byVal[o.v] = o; });
+  function fluidCount(o){ return ms.counts ? (ms.counts[o.v] || 0) : o.c; }
+  var btns = Array.prototype.slice.call(ms.chipRow.querySelectorAll(".fchip"));
+  btns.sort(function(x, y){
+    return msOptCompare(ms, fluidCount)(byVal[x.getAttribute("data-chip-value")], byVal[y.getAttribute("data-chip-value")]);
+  });
+  btns.forEach(function(b){ ms.chipRow.appendChild(b); });
+}
+function onMSSort(ms, which){
+  if(ms.sortKey === which){
+    ms.sortDir = ms.sortDir === "asc" ? "desc" : "asc";
+  } else {
+    ms.sortKey = which;
+    ms.sortDir = ms.sortDirs[which];
+  }
+  ms.sortDirs[which] = ms.sortDir;
+  syncSortHead(ms);
+  if(ms.isChip) sortChipButtons(ms);
+  else renderMSList(ms, ms.search ? ms.search.value.trim().toLowerCase() : "");
+}
+function bindSortHead(ms){
+  if(!ms.sortHead) return;
+  ms.sortHead.addEventListener("click", function(e){
+    var b = e.target.closest("[data-ms-sort]");
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    onMSSort(ms, b.getAttribute("data-ms-sort"));
+  });
+}
 function buildMS(key, containerId, labelId, allLabel, options, searchable){
   var wrap = $(containerId);
   var searchPlaceholder = key==="location" ? "Search cities…" : key==="firm" ? "Search companies…" : "Type to filter…";
@@ -1476,6 +1562,7 @@ function buildMS(key, containerId, labelId, allLabel, options, searchable){
     + '<button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="'+labelId+' '+containerId+'-summary"><span class="ms-txt" id="'+containerId+'-summary">'+esc(allLabel)+'</span><span class="ms-n" hidden></span><span class="ms-pending" hidden title="Selections waiting to be applied"></span><span class="ms-caret" aria-hidden="true">▾</span></button>'
     + '<div class="ms-panel" hidden role="group" aria-label="'+esc(allLabel)+' options">'
     + (searchable ? '<div class="ms-search-row"><input type="search" class="ms-search" placeholder="'+searchPlaceholder+'" aria-label="'+searchLabel+'" autocomplete="off" /><button type="button" class="ms-search-clear" hidden aria-label="Clear '+(key==="firm" ? "company" : key==="location" ? "city" : "option")+' search" title="Clear search">×</button></div>' : '')
+    + sortHeadHTML(key, "ms-sorthead")
     + '<div class="ms-list"></div>'
     + '<div class="ms-foot"><span class="ms-draft-count" aria-live="polite"></span><div class="ms-foot-btns">'
     + '<button type="button" class="ms-clear">Clear</button>'
@@ -1484,8 +1571,11 @@ function buildMS(key, containerId, labelId, allLabel, options, searchable){
     + '</div></div>'
     + '</div></div>';
   wrap.innerHTML = h;
-  var ms = { key:key, allLabel:allLabel, options:options, draft:null, showAllLoc:false, btn:wrap.querySelector(".ms-btn"), panel:wrap.querySelector(".ms-panel"), list:wrap.querySelector(".ms-list"), search:wrap.querySelector(".ms-search"), searchClear:wrap.querySelector(".ms-search-clear"), txt:wrap.querySelector(".ms-txt"), n:wrap.querySelector(".ms-n"), pending:wrap.querySelector(".ms-pending"), draftCount:wrap.querySelector(".ms-draft-count") };
+  var ms = { key:key, allLabel:allLabel, options:options, draft:null, showAllLoc:false, btn:wrap.querySelector(".ms-btn"), panel:wrap.querySelector(".ms-panel"), list:wrap.querySelector(".ms-list"), search:wrap.querySelector(".ms-search"), searchClear:wrap.querySelector(".ms-search-clear"), txt:wrap.querySelector(".ms-txt"), n:wrap.querySelector(".ms-n"), pending:wrap.querySelector(".ms-pending"), draftCount:wrap.querySelector(".ms-draft-count"), sortHead:wrap.querySelector(".ms-sorthead") };
+  initMSSort(ms);
   MS[key] = ms;
+  bindSortHead(ms);
+  syncSortHead(ms);
   renderMSList(ms, "");
   updateDraftUI(ms);
   ms.btn.addEventListener("click", function(e){ e.stopPropagation(); toggleMS(ms); });
@@ -1569,13 +1659,17 @@ function buildMS(key, containerId, labelId, allLabel, options, searchable){
    discarded when the panel closes without it. */
 function buildChips(key, containerId, labelId, options){
   var wrap = $(containerId);
-  wrap.innerHTML = '<div class="chip-row" role="group" aria-labelledby="'+labelId+'">'
+  wrap.innerHTML = sortHeadHTML(key, "chip-sorthead")
+    + '<div class="chip-row" role="group" aria-labelledby="'+labelId+'">'
     + options.map(function(o){
         return '<button type="button" class="fchip" data-chip-value="'+esc(o.v)+'" aria-pressed="false"><span>'+esc(o.t)+'</span><span class="fchip-c">'+o.c+'</span></button>';
       }).join("")
     + '</div>';
-  var ms = { key:key, options:options, draft:null, isChip:true, container:wrap, pending:$("pending-"+key) };
+  var ms = { key:key, options:options, draft:null, isChip:true, container:wrap, pending:$("pending-"+key), sortHead:wrap.querySelector(".chip-sorthead"), chipRow:wrap.querySelector(".chip-row") };
+  initMSSort(ms);
   MS[key] = ms;
+  bindSortHead(ms);
+  syncSortHead(ms);
   wrap.addEventListener("click", function(e){
     var b = e.target.closest(".fchip"); if(!b) return;
     e.stopPropagation();
@@ -1643,10 +1737,11 @@ function renderMSList(ms, q){
        itself reshapes as other filters narrow. Order is fixed at
        render time; ticking a city never rebuilds this list. */
     var area = opts.filter(function(o){ return o.node==="area"; });
-    var cities = opts.filter(function(o){ return o.g==="Cities"; })
-      .sort(function(a, b){ return fluidCount(b)-fluidCount(a) || a.t.localeCompare(b.t); });
-    var others = opts.filter(function(o){ return o.g==="Other places"; })
-      .sort(function(a, b){ return fluidCount(b)-fluidCount(a) || a.t.localeCompare(b.t); });
+    /* Chicagoland stays pinned; cities and other places follow the
+       header toggles inside this dropdown, busiest first by default. */
+    var locCmp = msOptCompare(ms, fluidCount);
+    var cities = opts.filter(function(o){ return o.g==="Cities"; }).sort(locCmp);
+    var others = opts.filter(function(o){ return o.g==="Other places"; }).sort(locCmp);
     if(!q && !ms.showAllLoc){
       /* Keep the long city list usable: Chicagoland first, then the
          busiest cities that still match, with the rest behind search
@@ -1663,6 +1758,8 @@ function renderMSList(ms, q){
     } else {
       opts = area.concat(cities).concat(others);
     }
+  } else if(ms.sortKey){
+    opts = opts.slice().sort(msOptCompare(ms, fluidCount));
   }
   /* The All row: checked exactly when the group has no picks, and
      ticking it clears the group. Its count is every job left by the
@@ -2160,12 +2257,37 @@ window.addEventListener("scroll", function(){ if(infoOpenBtn && Date.now() - inf
    it without applying anything and discard every draft. */
 var fpCloseTimer = null, fpSortTimer = null;
 function panelIsOpen(){ var p = $("filterPanel"); return !!(p && !p.hidden); }
+/* One single-arrow toggle per sort row: tapping a row sorts by it in
+   the direction its arrow shows, tapping the active row flips the
+   direction and the arrow flips with it. The sort values themselves
+   are unchanged, so saved searches keep working as before. */
+var SORT_DEFS = {
+  fresh:  { label:"Date checked",      asc:"freshasc",  desc:"fresh",     def:"desc", ascLabel:"oldest first",  descLabel:"newest first" },
+  posted: { label:"Date posted",       asc:"postedasc", desc:"posted",    def:"desc", ascLabel:"oldest first",  descLabel:"newest first" },
+  pay:    { label:"Pay",               asc:"payasc",    desc:"paydesc",   def:"desc", ascLabel:"lowest first",  descLabel:"highest first" },
+  exp:    { label:"Experience needed", asc:"expasc",    desc:"expdesc",   def:"asc",  ascLabel:"least first",   descLabel:"most first" },
+  firm:   { label:"Firm name",         asc:"firm",      desc:"firmdesc",  def:"asc",  ascLabel:"A to Z",        descLabel:"Z to A" },
+  title:  { label:"Job title",         asc:"title",     desc:"titledesc", def:"asc",  ascLabel:"A to Z",        descLabel:"Z to A" }
+};
 function syncSortUI(){
-  document.querySelectorAll(".sort-arrow").forEach(function(btn){
-    var on = btn.getAttribute("data-sort-value") === state.sort;
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  document.querySelectorAll(".sort-toggle").forEach(function(btn){
+    var def = SORT_DEFS[btn.getAttribute("data-sort-key")];
+    if(!def) return;
+    var active = state.sort === def.asc || state.sort === def.desc;
+    var dir = active ? (state.sort === def.asc ? "asc" : "desc") : def.def;
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
     var row = btn.closest(".sort-row");
-    if(row) row.classList.toggle("is-active", !!row.querySelector('.sort-arrow[aria-pressed="true"]'));
+    if(row) row.classList.toggle("is-active", active);
+    var arrow = btn.querySelector(".sort-arrow-ic");
+    if(arrow) arrow.textContent = dir === "asc" ? "↑" : "↓";
+    var dirEl = btn.querySelector(".sort-dir");
+    if(dirEl) dirEl.textContent = dir === "asc" ? def.ascLabel : def.descLabel;
+    var now = dir === "asc" ? def.ascLabel : def.descLabel;
+    var other = dir === "asc" ? def.descLabel : def.ascLabel;
+    btn.setAttribute("aria-label", active
+      ? "Sorted by " + def.label.toLowerCase() + ", " + now + ". Tap to sort " + other + "."
+      : "Sort by " + def.label.toLowerCase() + ", " + now + ".");
+    btn.title = def.label + " · " + now;
   });
 }
 function updateFabBadge(){
@@ -2232,9 +2354,12 @@ function closeFilterPanel(discardDrafts){
     fpCloseTimer = null;
   }, 820);
 }
-function onSortArrow(btn){
-  var v = btn.getAttribute("data-sort-value");
-  if(!v) return;
+function onSortToggle(btn){
+  var def = SORT_DEFS[btn.getAttribute("data-sort-key")];
+  if(!def) return;
+  var v = state.sort === def.asc ? def.desc
+        : state.sort === def.desc ? def.asc
+        : def[def.def];
   updateCurrentHistScroll();
   var changed = state.sort !== v;
   state.sort = v;
@@ -2503,14 +2628,56 @@ function syncToggles(){
 }
 
 /* ---------- companies ---------- */
+/* Single-arrow sort toggles where the company sorting lives: Name,
+   Open roles, and Projects and work, each one small arrow that
+   flips ascending and descending on tap. The opening order is the
+   one the board already had, most projects and work first. */
+var compSort = { key:"projects", dir:"desc" };
+var compSortDirs = { name:"asc", roles:"desc", projects:"desc" };
+var COMP_SORT_DEFS = {
+  name:     { label:"company name",      asc:"A to Z",       desc:"Z to A",       def:"asc" },
+  roles:    { label:"open roles",        asc:"fewest first", desc:"most first",   def:"desc" },
+  projects: { label:"projects and work", asc:"fewest first", desc:"most first",   def:"desc" }
+};
+function syncCompSortUI(){
+  document.querySelectorAll("[data-comp-sort]").forEach(function(btn){
+    var key = btn.getAttribute("data-comp-sort");
+    var def = COMP_SORT_DEFS[key];
+    if(!def) return;
+    var active = compSort.key === key;
+    var dir = active ? compSort.dir : compSortDirs[key];
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    var arrow = btn.querySelector(".as-arrow");
+    if(arrow) arrow.textContent = dir === "asc" ? "↑" : "↓";
+    var now = dir === "asc" ? def.asc : def.desc;
+    var other = dir === "asc" ? def.desc : def.asc;
+    btn.setAttribute("aria-label", active
+      ? "Sorted by " + def.label + ", " + now + ". Tap to reverse to " + other + "."
+      : "Sort companies by " + def.label + ", " + now + ".");
+    btn.title = def.label + " · " + now;
+  });
+}
+function onCompSort(btn){
+  var key = btn.getAttribute("data-comp-sort");
+  if(!COMP_SORT_DEFS[key]) return;
+  if(compSort.key === key){
+    compSort.dir = compSort.dir === "asc" ? "desc" : "asc";
+  } else {
+    compSort.key = key;
+    compSort.dir = compSortDirs[key];
+  }
+  compSortDirs[key] = compSort.dir;
+  syncCompSortUI();
+  renderCompanies();
+}
 function renderCompanies(){
   var q = $("compSearch").value.trim().toLowerCase();
-  var sort = $("compSort").value;
   var list = DATA.companies.filter(function(c){ return !q || c.firm.toLowerCase().indexOf(q)!==-1; });
+  var dir = compSort.dir === "asc" ? 1 : -1;
   list.sort(function(a,b){
-    if(sort==="roles") return b.openRoles-a.openRoles || b.projectsWon-a.projectsWon || a.firm.localeCompare(b.firm);
-    if(sort==="az") return a.firm.localeCompare(b.firm);
-    return b.projectsWon-a.projectsWon || b.openRoles-a.openRoles || a.firm.localeCompare(b.firm);
+    if(compSort.key==="roles") return dir*(a.openRoles-b.openRoles) || b.projectsWon-a.projectsWon || a.firm.localeCompare(b.firm);
+    if(compSort.key==="name") return dir*a.firm.localeCompare(b.firm, undefined, {sensitivity:"base"}) || a.firm.localeCompare(b.firm);
+    return dir*(a.projectsWon-b.projectsWon) || b.openRoles-a.openRoles || a.firm.localeCompare(b.firm);
   });
   $("compSub").textContent = fmtNum(list.length) + (q ? (list.length===1 ? " firm matches" : " firms match") : " firms")
     + " · " + fmtNum(DATA.companies.filter(function(c){return c.openRoles>0;}).length) + " with open roles right now";
@@ -3542,7 +3709,7 @@ function bind(){
   if(brandHome) brandHome.addEventListener("click", function(){ switchView("home"); });
   $("searchForm").addEventListener("submit", function(e){ e.preventDefault(); updateCurrentHistScroll(); state.q = $("searchInput").value; if(state.quick!=="chicagoland") state.quick=""; switchView("jobs", {scroll:"anchor"}); renderJobs(true); scrollToViewAnchor("jobs"); recordHistory(); });
   var deb; $("searchInput").addEventListener("input", function(){ clearTimeout(deb); deb = setTimeout(function(){ state.q = $("searchInput").value; if(!$("view-jobs").hidden) renderJobs(true); }, 220); });
-  document.querySelectorAll(".sort-arrow").forEach(function(btn){ btn.addEventListener("click", function(){ onSortArrow(btn); }); });
+  document.querySelectorAll(".sort-toggle").forEach(function(btn){ btn.addEventListener("click", function(){ onSortToggle(btn); }); });
   var filtersFab = $("filtersFab"), fpClose = $("fpClose"), fpScrim = $("fpScrim"), fpApply = $("fpApply"), filterPanel = $("filterPanel");
   if(filtersFab) filtersFab.addEventListener("click", function(e){ e.stopPropagation(); if(panelIsOpen() && !filterPanel.classList.contains("is-closing")) closeFilterPanel(true); else openFilterPanel(); });
   if(fpClose) fpClose.addEventListener("click", function(){ closeFilterPanel(true); });
@@ -3588,7 +3755,8 @@ function bind(){
   $("compSearch").addEventListener("input", function(){ renderCompanies(); });
   var compClear = $("compClearSearch");
   if(compClear) compClear.addEventListener("click", function(){ $("compSearch").value=""; renderCompanies(); $("compSearch").focus(); });
-  $("compSort").addEventListener("change", renderCompanies);
+  document.querySelectorAll("[data-comp-sort]").forEach(function(btn){ btn.addEventListener("click", function(){ onCompSort(btn); }); });
+  syncCompSortUI();
   document.addEventListener("click", function(e){
     var sv = e.target.closest("[data-save]");
     if(sv){ var _saveY = window.scrollY; var id = parseInt(sv.getAttribute("data-save"),10);
