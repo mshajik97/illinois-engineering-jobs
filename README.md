@@ -10,7 +10,7 @@ Tagline: A hand-kept job board for Illinois
 ## What this is
 
 - Current open roles at companies with real projects and work across Illinois engineering, public and private. Civil, mechanical, electrical, industrial, architecture, manufacturing, and more.
-- 1,638 open jobs and 558 companies, data updated Dec 19, 2026.
+- 1,696 open jobs and 576 companies, data updated Dec 19, 2026.
 - Each listing shows firm, job title, location, engineering branch, industry, work type, work setting, experience needed, license where the posting states it, pay when posted, date posted, and a direct apply link.
 - Every job on the board has an official firm link, or a labelled Indeed or LinkedIn fallback. Jobs with no link are not shown.
 - The board is view only. Please share the link, not copies, so people always see the current version.
@@ -31,6 +31,11 @@ Tagline: A hand-kept job board for Illinois
 - About: Mohammed's portfolio, timeline, selected projects, credentials, and resume downloads.
 
 ## Change log
+
+### Expansion update, Dec 19, 2026, live
+
+- More companies added with clear fit Illinois engineering roles and exact links, including Boeing, Johnson Controls, Hatch, OSF HealthCare, CBRE, JLL, Tyson Foods, Procter and Gamble, US Foods, and Grainger. PSB winner firms swept again for new roles.
+- 58 roles added. Board now 1,696 jobs, 576 companies, all linked, data updated Dec 19, 2026.
 
 ### Bulletin update, Dec 19, 2026, live
 
