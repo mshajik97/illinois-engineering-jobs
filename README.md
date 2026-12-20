@@ -252,3 +252,9 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - Fixed annual pay parsing where posting text mixed hourly, monthly, and annual figures. Seven jobs corrected, including City of Bloomington, Illinois Department of Natural Resources, two IDOT monthly ranges, two ERM roles, and one IMEG role.
 - Board opens on Home normally. Counts unchanged, 1,788 jobs and 660 companies, data updated Dec 20, 2026.
 - Status: live Dec 20, 2026. Site files pushed to gh-pages, then main.
+
+## 2026-12-20, company filter, live Dec 20, 2026
+
+- Added a Company filter dropdown in the Filters panel, after Job level and before Industry. Multi-select with a Search companies box at the top, all 660 companies alphabetical A to Z with fluid job counts, All companies row, clear-search control, and a no-results message. Selected companies show on the button, with active chips, badge, saved searches, and Clear all.
+- Board opens on Home normally. Counts unchanged, 1,788 jobs and 660 companies, data updated Dec 20, 2026.
+- Status: live Dec 20, 2026. Site files pushed to gh-pages, then main.
