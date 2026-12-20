@@ -10,7 +10,7 @@ Tagline: A hand-kept job board for Illinois
 ## What this is
 
 - Current open roles at companies with real projects and work across Illinois engineering, public and private. Civil, mechanical, electrical, industrial, architecture, manufacturing, and more.
-- 1,696 open jobs and 576 companies, data updated Dec 19, 2026.
+- 1,788 open jobs and 660 companies, data updated Dec 20, 2026.
 - Each listing shows firm, job title, location, engineering branch, industry, work type, work setting, experience needed, license where the posting states it, pay when posted, date posted, and a direct apply link.
 - Every job on the board has an official firm link, or a labelled Indeed or LinkedIn fallback. Jobs with no link are not shown.
 - The board is view only. Please share the link, not copies, so people always see the current version.
@@ -31,6 +31,10 @@ Tagline: A hand-kept job board for Illinois
 - About: Mohammed's portfolio, timeline, selected projects, credentials, and resume downloads.
 
 ## Change log
+
+### Expansion update, Dec 20, 2026, live
+
+- Two more companies rounds added after Mohammed chose more companies first, then approved pushing live. Board now 1,788 jobs, 660 companies, all linked, data updated Dec 20, 2026.
 
 ### Expansion update, Dec 19, 2026, live
 
@@ -231,3 +235,12 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - Visitor count reset to zero on Dec 19, 2026 with a fresh counter key, each browser counted once ever from the reset, footer shows total only, no daily entry.
 - Board opens on Home normally. Counts unchanged, 1,621 jobs and 556 companies, data updated Dec 18, 2026.
 - Commits: gh-pages index 9794e871199bcd8b1350f5fbc0c403fd9cfd3134, README d7abd10163d3e2d01547e9477b8bb729fe6da47c; main index 33d82628853f671f9cb5f611fb1a1b0da9f03324, README 20256c31f4efd77a99a7d271b14fad19d7291dd1.
+
+## 2026-12-20, more companies expansion, live Dec 20, 2026
+
+- Mohammed asked for more companies first, and asked to be asked before pushing live if he needs more. After two further rounds he approved pushing this version live on Dec 20, 2026.
+- Added 45 roles at 44 companies newly shown on the board, including Walmart, Cargill, General Mills, Syensqo, Nutrien, Oracle, Allstate, City of Champaign, City of Decatur, DuPage County, Clark Pacific, ATMI Precast, ENERCON, EFI Global, RINA, and Surveying And Mapping. One doubtful-location role held out.
+- Ready totals, data updated Dec 20, 2026: 1,788 jobs, 660 companies shown, every job linked, 1,244 official firm links, 10 Indeed, 534 LinkedIn, no no-link jobs.
+- Branch ready totals: Civil 960, Mechanical 225, Electrical 198, Manufacturing 95, Architecture 84, Environmental 54, Other Engineering 49, Chemical and Process 48, Industrial 42, Surveying 33.
+- Industry ready totals: Transportation 661, Buildings 447, Manufacturing Plants 312, Energy and Utilities 148, Water and Wastewater 90, Land Development 70, Public Works 60.
+- Status: live Dec 20, 2026. Shared copy rebuilt, LibreOffice round-tripped, replaced in Drive keeping the same file and link. Site data and count strings pushed to gh-pages, then main.
