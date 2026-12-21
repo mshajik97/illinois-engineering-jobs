@@ -10,7 +10,7 @@ Tagline: A hand-kept job board for Illinois
 ## What this is
 
 - Current open roles at companies with real projects and work across Illinois engineering, public and private. Civil, mechanical, electrical, industrial, architecture, manufacturing, and more.
-- 1,788 open jobs and 660 companies, data updated Dec 20, 2026.
+- 1,823 open jobs and 662 companies, data updated Dec 21, 2026.
 - Each listing shows firm, job title, location, engineering branch, industry, work type, work setting, experience needed, license where the posting states it, pay when posted, date posted, and a direct apply link.
 - Every job on the board has an official firm link, or a labelled Indeed or LinkedIn fallback. Jobs with no link are not shown.
 - The board is view only. Please share the link, not copies, so people always see the current version.
@@ -264,3 +264,10 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - Added a Company filter dropdown in the Filters panel, after Job level and before Industry. Multi-select with a Search companies box at the top, all 660 companies alphabetical A to Z with fluid job counts, All companies row, clear-search control, and a no-results message. Selected companies show on the button, with active chips, badge, saved searches, and Clear all.
 - Board opens on Home normally. Counts unchanged, 1,788 jobs and 660 companies, data updated Dec 20, 2026.
 - Status: live Dec 20, 2026. Site files pushed to gh-pages, then main.
+
+## 2026-12-21, regular slice update, live Dec 21, 2026
+
+- Group 4 quarter 3 checked: STV, Colliers Engineering & Design, Juneau Associates, SE3, and Artisan Consulting Engineers, plus expansion firm Trotter and Associates, Inc.
+- STV now 17 Illinois roles, Colliers 5, Juneau 10, Trotter 6. SE3 and Artisan have no linked roles on the board. Colliers official careers board was down on Dec 21, 2026, its two newest roles carry LinkedIn links until the board recovers.
+- Totals, data updated Dec 21, 2026: 1,823 jobs, 662 companies shown, every job linked, 1,276 official firm links, 10 Indeed, 537 LinkedIn, no no-link jobs.
+- Shared spreadsheet rebuilt and replaced in Drive keeping the same file and link. Site data, firm count, and date strings pushed to gh-pages, then main.
