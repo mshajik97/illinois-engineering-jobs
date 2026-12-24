@@ -271,3 +271,10 @@ All dates are Nov 11, 2026 unless noted. Live means pushed to GitHub Pages (gh-p
 - STV now 17 Illinois roles, Colliers 5, Juneau 10, Trotter 6. SE3 and Artisan have no linked roles on the board. Colliers official careers board was down on Dec 21, 2026, its two newest roles carry LinkedIn links until the board recovers.
 - Totals, data updated Dec 21, 2026: 1,823 jobs, 662 companies shown, every job linked, 1,276 official firm links, 10 Indeed, 537 LinkedIn, no no-link jobs.
 - Shared spreadsheet rebuilt and replaced in Drive keeping the same file and link. Site data, firm count, and date strings pushed to gh-pages, then main.
+
+## 2026-12-24, regular slice update, live Dec 24, 2026
+
+- Group 4 quarter 4 checked: Chamlin & Associates, Fuhrmann Engineering, Lakeshore Engineering, SDI Engineering Corp., WHKS & Co., Dewberry, Sargent & Lundy, and Trotter and Associates, Inc., plus expansion firm Nicor Gas.
+- WHKS & Co. now 6 Springfield roles from its official careers page, Dewberry 7 Peoria and Elmhurst roles (official board down Dec 24, 2026, LinkedIn links until it recovers), Sargent & Lundy 39 Chicago and Warrenville roles on its new Workday board, Trotter 7, Nicor Gas 4 Naperville and Glen Ellyn roles. Chamlin, Fuhrmann, Lakeshore, and SDI have no current Illinois postings. One Sargent & Lundy role closed.
+- Totals, data updated Dec 24, 2026: 1,871 jobs, 664 companies shown, every job linked, 1,311 official firm links, 11 Indeed, 549 LinkedIn, no no-link jobs.
+- Shared spreadsheet rebuilt and replaced in Drive keeping the same file and link. Site data, firm count, and date strings pushed to gh-pages, then main.
